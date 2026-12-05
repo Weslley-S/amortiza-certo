@@ -4,10 +4,11 @@ import { normalizeRoutePath, SITE_BRAND } from '@/lib/utils/seo';
 const currentPath = normalizeRoutePath(Astro.url.pathname);
 
 const navLinks = [
-  { href: '/', label: 'Calculadora Geral' },
-  { href: '/tabela-sac-vs-price', label: 'SAC vs. Price' },
-  { href: '/amortizar-prazo-ou-parcela', label: 'Prazo ou Parcela?' },
-  { href: '/amortizar-com-fgts', label: 'Amortizar com FGTS' },
+  { href: '/', label: 'Simulador' },
+  { href: '/alugar-ou-financiar', label: 'Alugar ou Financiar' },
+  { href: '/guias', label: 'Guias' },
+  { href: '/sobre', label: 'Sobre' },
+  { href: '/contato', label: 'Contato' },
 ];
 
 const isActive = (href: string) => {

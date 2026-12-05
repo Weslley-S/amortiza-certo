@@ -114,7 +114,7 @@ export default function ResultsSummary({ result }: ResultsSummaryProps) {
           href="/tabela-sac-vs-price"
           class="text-xs font-semibold text-emerald-700 hover:text-emerald-800 whitespace-nowrap underline underline-offset-2 print:hidden"
         >
-          Ver comparativo completo →
+          Entenda as diferenças entre SAC e Price →
         </a>
       </div>
     </section>

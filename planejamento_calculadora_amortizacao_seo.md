@@ -143,6 +143,39 @@ calculadora-amortizacao/
     - [x] Tarefa 5.1.3: Implementar `src/components/common/CookieConsent.astro` e incluí-lo no `BaseLayout.astro`
   - [x] História 5.2: Validação Final de Build, Testes e Checklist de Deploy no Cloudflare Pages
     - [x] Tarefa 5.2.1: Executar Bateria de Verificação Automatizada (`npm run test` + `npm run build` + verificação de artefatos em `dist/`)
+- [x] **SPRINT 6: Refinamento de UX, Remoção de Placeholders AdSense e Navegação Profissional (Caminho 2)**
+  - [x] História 6.1: Ocultar Placeholders Vazios de Anúncios (`AdSlot.astro`) até Aprovação do AdSense
+    - [x] Tarefa 6.1.1: Atualizar `src/components/ads/AdSlot.astro` com prop `enabled?: boolean` (padrão `false`) sem renderizar caixas vazias
+    - [x] Critério de Aceite da História 6.1 (`npm run build` sem caixas de "Espaço reservado" visíveis)
+  - [x] História 6.2: Reestruturar Navegação e Links Internos (Caminho 2 — Sem Links Repetidos no Menu)
+    - [x] Tarefa 6.2.1: Atualizar `src/components/common/Header.astro` para exibir apenas experiências distintas (`Simulador`, `Alugar ou Financiar`, `Guias`, `Sobre`, `Contato`)
+    - [x] Tarefa 6.2.2: Atualizar `src/components/common/Footer.astro` e `src/components/calculator/ResultsSummary.tsx` removendo promessas de "outra calculadora" para páginas idênticas
+    - [x] Tarefa 6.2.3: Ajustar textos âncora internos em `index.astro`, `tabela-sac-vs-price.astro`, `amortizar-prazo-ou-parcela.astro` e `amortizar-com-fgts.astro` para chamá-los honestamente de guias educativos
+    - [x] Critério de Aceite da Sprint 6 (`npx tsc --noEmit` + `npm run build` sem erros)
+- [ ] **SPRINT 7: Central Educativa (`/guias`) e 5 Artigos Aprofundados (1.200+ Palavras Cada)**
+  - [ ] História 7.1: Layout Editorial (`GuideLayout.astro`), Schema `Article` e Página Índice (`/guias`)
+    - [ ] Tarefa 7.1.1: Criar `src/data/guides.ts` (catálogo tipado de metadados dos guias)
+    - [ ] Tarefa 7.1.2: Criar `src/layouts/GuideLayout.astro` com Schema JSON-LD `Article`, breadcrumb, tempo de leitura, artigos relacionados e CTA para simuladores
+    - [ ] Tarefa 7.1.3: Criar página índice `src/pages/guias/index.astro` listando os guias educativos com cards responsivos
+  - [ ] História 7.2: Redação e Implementação dos 5 Guias Aprofundados de Financiamento Imobiliário
+    - [ ] Tarefa 7.2.1: Criar `src/pages/guias/amortizar-ou-investir.astro` (Amortizar ou investir no Tesouro Selic / CDB?)
+    - [ ] Tarefa 7.2.2: Criar `src/pages/guias/tr-ipca-ou-poupanca.astro` (TR, IPCA ou Poupança: qual indexador escolher?)
+    - [ ] Tarefa 7.2.3: Criar `src/pages/guias/o-que-e-cet-financiamento.astro` (O que é CET e como comparar propostas de bancos)
+    - [ ] Tarefa 7.2.4: Criar `src/pages/guias/portabilidade-financiamento-imobiliario.astro` (Portabilidade de Financiamento: quando vale a pena e passo a passo)
+    - [ ] Tarefa 7.2.5: Criar `src/pages/guias/custos-ocultos-compra-imovel.astro` (Seguros MIP e DFI, ITBI e Registro: custos ocultos do imóvel)
+    - [ ] Critério de Aceite da Sprint 7 (`npm run build` gerando `/guias` + 5 artigos no `sitemap-0.xml` com Schema `Article` e `FAQPage`)
+- [ ] **SPRINT 8: Nova Ferramenta — Calculadora Alugar vs. Financiar (`/alugar-ou-financiar`)**
+  - [ ] História 8.1: Motor Matemático Alugar vs. Financiar 100% Client-Side + TDD (Vitest)
+    - [ ] Tarefa 8.1.1: Criar contrato imutável `src/lib/math/rentVsBuyTypes.ts`
+    - [ ] Tarefa 8.1.2: Implementar algoritmo puro `src/lib/math/rentVsBuy.ts`
+    - [ ] Tarefa 8.1.3: Criar suíte de testes unitários `src/lib/math/__tests__/rentVsBuy.test.ts` (5 cenários obrigatórios)
+    - [ ] Critério de Aceite da História 8.1 (`npm run test` passando 100% em todas as suítes)
+  - [ ] História 8.2: Interface Interativa Preact + Gráfico SVG + Rota SEO `/alugar-ou-financiar`
+    - [ ] Tarefa 8.2.1: Implementar `src/components/rent-vs-buy/RentVsBuyForm.tsx` (reutilizando `NumericInput` com suporte a `,` e `.`)
+    - [ ] Tarefa 8.2.2: Implementar `src/components/rent-vs-buy/RentVsBuySummary.tsx` e `src/components/rent-vs-buy/RentVsBuyChart.tsx` (SVG puro zero-dependência)
+    - [ ] Tarefa 8.2.3: Implementar `src/components/rent-vs-buy/RentVsBuyContainer.tsx` e rota `src/pages/alugar-ou-financiar.astro` ("Tool + Guide" + 5 FAQs)
+  - [ ] História 8.3: Auditoria Final de Produção e Preparação para Reenvio ao Google AdSense
+    - [ ] Tarefa 8.3.1: Executar bateria completa (`npx tsc --noEmit`, `npm run test`, `npm run build`) e validar todas as 15 URLs em `dist/sitemap-0.xml`
 
 ---
 
@@ -599,14 +632,319 @@ calculadora-amortizacao/
 
 ---
 
-## 4. Guia de Deploy no Cloudflare Pages (Pós-Implementação)
+### - [x] SPRINT 6: Refinamento de UX, Remoção de Placeholders AdSense e Navegação Profissional (Caminho 2)
 
-- [ ] 1. Subir o repositório para o GitHub.
-- [ ] 2. No painel do **Cloudflare Pages**, clicar em **Create a project > Connect to Git**.
-- [ ] 3. Selecionar o repositório e configurar:
-  * **Framework preset:** `Astro`
-  * **Build command:** `npm run build`
-  * **Build output directory:** `dist`
-  * **Node.js version (Environment variable):** `NODE_VERSION = 20`
-- [ ] 4. Vincular o domínio `.com.br` adquirido no Registro.br apontando os nameservers para a Cloudflare.
-- [ ] 5. Substituir `https://calculadoraamortizacao.com.br` em `astro.config.mjs` e `public/robots.txt` pelo domínio definitivo registrado e atualizar o `pub-0000000000000000` em `public/ads.txt` com o ID de editor do Google AdSense.
+* **Objetivo da Sprint:** Eliminar o visual de "site em construção" (caixas vazias de publicidade) e reorganizar a navegação interna para que o menu superior apresente exclusivamente experiências distintas, mantendo as rotas secundárias de cauda longa indexáveis e linkadas honestamente como guias educativos.
+* **Entregável Testável ao Final da Sprint:** Site sem caixas tracejadas de "Espaço reservado", menu superior enxuto e profissional, build estático compilando sem erros (`npm run build`).
+
+---
+
+#### - [x] História 6.1: Ocultar Placeholders Vazios de Anúncios (`AdSlot.astro`) até Aprovação do AdSense
+> **Como** visitante e revisor do Google AdSense, **quero** visualizar um site limpo e finalizado sem caixas tracejadas vazias de "Espaço reservado" **para** perceber profissionalismo e conteúdo autêntico.
+
+##### - [x] Tarefa 6.1.1: Atualizar `src/components/ads/AdSlot.astro` com prop `enabled?: boolean` (padrão `false`)
+* **Diretriz Anti-Alucinação:** Não deletar o arquivo `AdSlot.astro` nem remover suas chamadas nas páginas, pois os blocos serão ativados futuramente após a aprovação do AdSense. Apenas condicionar a renderização à prop `enabled`.
+* **Itens de Implementação da Tarefa 6.1.1:**
+  - [x] Adicionar `enabled?: boolean;` na interface `Props` de `src/components/ads/AdSlot.astro` com valor padrão `enabled = false`.
+  - [x] Envolver todo o `<aside aria-label="Publicidade" ...>` em `{enabled && ( ... )}` para que **nenhum HTML de caixa vazia** seja renderizado enquanto `enabled` for `false`.
+  - [x] Manter intactas todas as classes anti-CLS (`min-h-[100px] sm:min-h-[90px]`, `min-h-[250px]`) dentro do bloco condicional para uso futuro.
+
+* - [x] **Critério de Aceite da História 6.1:** Rodar `$env:ASTRO_TELEMETRY_DISABLED='1'; npm run build` e confirmar que `dist/index.html` não contém o texto `"Espaço reservado"`.
+
+---
+
+#### - [x] História 6.2: Reestruturar Navegação e Links Internos (Caminho 2 — Sem Links Repetidos no Menu)
+> **Como** visitante do site, **quero** que cada item do menu principal leve a uma funcionalidade ou seção realmente diferente **para** não ter a sensação de estar clicando em páginas duplicadas.
+
+##### - [x] Tarefa 6.2.1: Atualizar `src/components/common/Header.astro`
+* **Itens de Implementação da Tarefa 6.2.1:**
+  - [x] Substituir o array `navLinks` em `src/components/common/Header.astro` exatamente por:
+    ```typescript
+    const navLinks = [
+      { href: '/', label: 'Simulador' },
+      { href: '/alugar-ou-financiar', label: 'Alugar ou Financiar' },
+      { href: '/guias', label: 'Guias' },
+      { href: '/sobre', label: 'Sobre' },
+      { href: '/contato', label: 'Contato' },
+    ];
+    ```
+  - [x] Ajustar `isActive` para marcar `/guias` como ativo tanto em `/guias` quanto em qualquer subrota `/guias/...`.
+
+##### - [x] Tarefa 6.2.2: Atualizar `src/components/common/Footer.astro` e `src/components/calculator/ResultsSummary.tsx`
+* **Itens de Implementação da Tarefa 6.2.2:**
+  - [x] Em `src/components/common/Footer.astro`, organizar as colunas de links de forma clara e honesta:
+    * Coluna 1 (**Ferramentas**): `Simulador de Amortização` (`/`), `Alugar ou Financiar` (`/alugar-ou-financiar`), `Central de Guias` (`/guias`).
+    * Coluna 2 (**Guias de Amortização**): `Guia: Tabela SAC vs. Price` (`/tabela-sac-vs-price`), `Guia: Prazo ou Parcela?` (`/amortizar-prazo-ou-parcela`), `Guia: Amortizar com FGTS` (`/amortizar-com-fgts`).
+    * Coluna 3 (**Institucional e Legal**): `Sobre e Metodologia` (`/sobre`), `Contato` (`/contato`), `Termos de Uso` (`/termos-de-uso`), `Política de Privacidade` (`/politica-de-privacidade`).
+    * *(Isso evita que `/tabela-sac-vs-price`, `/amortizar-prazo-ou-parcela` e `/amortizar-com-fgts` virem páginas órfãs sem enganar o usuário.)*
+  - [x] Em `src/components/calculator/ResultsSummary.tsx`, alterar o texto do link da barra comparativa de `"Ver comparativo completo →"` para `"Entenda as diferenças entre SAC e Price →"` (deixando claro que leva à explicação/guia).
+
+##### - [x] Tarefa 6.2.3: Ajustar textos âncora internos nas 4 páginas de amortização
+* **Itens de Implementação da Tarefa 6.2.3:**
+  - [x] Revisar os links internos nos `<article>` de `src/pages/index.astro`, `src/pages/tabela-sac-vs-price.astro`, `src/pages/amortizar-prazo-ou-parcela.astro` e `src/pages/amortizar-com-fgts.astro` para que nunca prometam *"outro simulador"*, usando rótulos honestos de leitura educativa (ex.: *"Leia nosso guia completo: Amortizar no Prazo ou na Parcela"*, *"Confira a tabela comparativa completa de SAC vs. Price"*, *"Veja as regras atualizadas de uso do FGTS"*).
+
+* - [x] **Critério de Aceite da Sprint 6:** Executar `npx tsc --noEmit` e `$env:ASTRO_TELEMETRY_DISABLED='1'; npm run build` com código de saída `0`.
+
+---
+
+### - [ ] SPRINT 7: Central Educativa (`/guias`) e 5 Artigos Aprofundados (1.200+ Palavras Cada)
+
+* **Objetivo da Sprint:** Transformar o site em um portal de referência em educação financeira imobiliária com uma central `/guias` estruturada e 5 artigos inéditos, aprofundados, com tabelas comparativas HTML, exemplos numéricos reais, JSON-LD `Article` + `FAQPage` e interligação natural para os simuladores.
+* **Entregável Testável ao Final da Sprint:** 6 novas URLs estáticas (`/guias` + 5 artigos) compilando sem erros, presentes no `dist/sitemap-0.xml` e com conteúdo original substancial.
+
+---
+
+#### - [ ] História 7.1: Catálogo de Guias, Layout Editorial (`GuideLayout.astro`) e Página Índice (`/guias`)
+> **Como** leitor e mecanismo de busca, **quero** navegar por uma central de guias bem organizada com tempo de leitura, breadcrumbs e dados estruturados `Article` **para** encontrar respostas confiáveis sobre financiamento imobiliário.
+
+##### - [ ] Tarefa 7.1.1: Criar `src/data/guides.ts` (Catálogo Centralizado e Tipado)
+* **Conteúdo Exato do Contrato em `src/data/guides.ts`:**
+  ```typescript
+  export interface GuideMeta {
+    slug: string;          // ex: 'amortizar-ou-investir'
+    href: string;          // ex: '/guias/amortizar-ou-investir'
+    title: string;
+    description: string;
+    category: string;      // ex: 'Estratégia', 'Taxas e Índices', 'Custos'
+    readingMinutes: number;
+    publishedDate: string; // formato ISO '2026-12-05'
+  }
+  ```
+* **Itens de Implementação da Tarefa 7.1.1:**
+  - [ ] Criar `src/data/guides.ts` exportando `GuideMeta` e o array `GUIDES: GuideMeta[]` contendo exatamente os 5 guias da História 7.2:
+    1. `amortizar-ou-investir`
+    2. `tr-ipca-ou-poupanca`
+    3. `o-que-e-cet-financiamento`
+    4. `portabilidade-financiamento-imobiliario`
+    5. `custos-ocultos-compra-imovel`
+
+##### - [ ] Tarefa 7.1.2: Criar `src/layouts/GuideLayout.astro`
+* **Props Interface:**
+  ```typescript
+  interface Props {
+    title: string;
+    description: string;
+    canonicalPath: string;
+    category: string;
+    readingMinutes: number;
+    publishedDate: string;
+    faqs: FaqItem[];
+    ctaHref?: string;      // default '/'
+    ctaLabel?: string;     // default 'Simular minha amortização agora'
+  }
+  ```
+* **Itens de Implementação da Tarefa 7.1.2:**
+  - [ ] Envolver o conteúdo usando `BaseLayout` (`ogType="article"`, passando `title`, `description`, `canonicalPath`, `faqs`).
+  - [ ] Injetar `<script type="application/ld+json">` adicional do tipo `Article` (`headline`, `description`, `datePublished`, `dateModified`, `inLanguage: 'pt-BR'`, `author: { '@type': 'Organization', name: 'Amortiza Certo' }`, `publisher: { '@type': 'Organization', name: 'Amortiza Certo' }`).
+  - [ ] Renderizar breadcrumb acessível (`Início / Guias / {title}`), badge de categoria, tempo de leitura (`{readingMinutes} min de leitura`), corpo do artigo dentro de `<article class="prose prose-slate max-w-none bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 shadow-sm">`, bloco de CTA discreto apontando para o simulador (`/` ou `/alugar-ou-financiar`), `<FaqAccordion items={faqs} />` e seção **"Leia também"** listando automaticamente 3 outros guias de `GUIDES` (excluindo o atual).
+
+##### - [ ] Tarefa 7.1.3: Criar página índice `src/pages/guias/index.astro`
+* **Itens de Implementação da Tarefa 7.1.3:**
+  - [ ] Configurar SEO (`title: 'Guias de Financiamento Imobiliário e Amortização | Amortiza Certo'`, `canonicalPath: '/guias'`).
+  - [ ] Renderizar grid responsivo (`grid-cols-1 md:grid-cols-2 gap-6`) exibindo cards para todos os 5 guias de `GUIDES` (categoria, tempo de leitura, título, resumo e link `"Ler guia completo →"`).
+  - [ ] Incluir seção secundária **"Guias Rápidos com Simulador Integrado"** listando links editoriais claros para `/tabela-sac-vs-price`, `/amortizar-prazo-ou-parcela` e `/amortizar-com-fgts`.
+
+---
+
+#### - [ ] História 7.2: Redação e Implementação dos 5 Guias Aprofundados (1.200+ Palavras Cada)
+> **Como** comprador de imóvel ou mutuário, **quero** ler guias completos com cálculos reais, tabelas comparativas e respostas práticas **para** tomar decisões financeiras seguras sem depender apenas da palavra do gerente do banco.
+
+* **Diretrizes Obrigatórias de Qualidade para TODOS os 5 Guias (Anti-Alucinação / AdSense):**
+  * Cada página deve conter **no mínimo 1.200 palavras** de conteúdo original, didático e técnico em português do Brasil (`pt-BR`).
+  * Cada guia deve conter **pelo menos 1 tabela HTML comparativa** (`<div class="overflow-x-auto not-prose my-6 rounded-xl border border-slate-200"><table>...</table></div>`) e **pelo menos 1 exemplo numérico realista** passo a passo.
+  * Cada guia deve definir **4 a 5 perguntas e respostas** no array `faqs: FaqItem[]` passadas ao `GuideLayout`.
+  * Nunca usar placeholders (`Lorem ipsum`, `TBD`, `em breve`).
+
+##### - [ ] Tarefa 7.2.1: Criar `src/pages/guias/amortizar-ou-investir.astro`
+* **Rota:** `/guias/amortizar-ou-investir`
+* **Tema:** *Amortizar o financiamento ou investir no Tesouro Selic / CDB?*
+* **Tópicos Obrigatórios:**
+  - [ ] A regra de ouro da comparação: **CET do financiamento vs. Rentabilidade Líquida** (descontando Imposto de Renda de 22,5% a 15% e taxa B3).
+  - [ ] Tabela HTML comparativa com taxas reais de mercado (Selic/CDI 100%, LCI/LCA isentas de IR vs. CET de financiamento de 9%, 10% e 11% a.a.).
+  - [ ] Exemplo numérico comparando aplicar R$ 50.000 em CDB 100% CDI vs. amortizar no prazo de um contrato SAC a 9,8% a.a. + TR.
+  - [ ] Fatores além da matemática: reserva de emergência (liquidez), risco de queda da Selic e tranquilidade psicológica.
+  - [ ] 5 FAQs integrados ao `GuideLayout` + CTA para `/`.
+
+##### - [ ] Tarefa 7.2.2: Criar `src/pages/guias/tr-ipca-ou-poupanca.astro`
+* **Rota:** `/guias/tr-ipca-ou-poupanca`
+* **Tema:** *TR, IPCA ou Poupança: qual indexador escolher no financiamento imobiliário?*
+* **Tópicos Obrigatórios:**
+  - [ ] Explicação clara de como a correção monetária atualiza o **saldo devedor** antes do cálculo da parcela.
+  - [ ] Análise detalhada das 4 modalidades: **TR + Taxa Fixa**, **IPCA + Taxa Fixa**, **Poupança + Taxa Fixa** e **Taxa Fixa pura**.
+  - [ ] Tabela HTML comparativa (Previsibilidade, Risco de disparada da parcela, Comportamento com Selic alta/baixa, Perfil indicado).
+  - [ ] Simulação numérica de estresse: o que acontece com o saldo devedor de R$ 300.000 em um ano com IPCA a 8% vs. TR a 1,5%.
+  - [ ] 5 FAQs integrados ao `GuideLayout` + CTA para `/`.
+
+##### - [ ] Tarefa 7.2.3: Criar `src/pages/guias/o-que-e-cet-financiamento.astro`
+* **Rota:** `/guias/o-que-e-cet-financiamento`
+* **Tema:** *O que é CET (Custo Efetivo Total) e como comparar propostas de bancos*
+* **Tópicos Obrigatórios:**
+  - [ ] Diferença entre taxa nominal, taxa efetiva de juros e **CET (Custo Efetivo Total)** segundo as normas do Banco Central.
+  - [ ] Todos os componentes que entram no CET: juros, seguros obrigatórios (MIP e DFI), tarifa de avaliação do imóvel, taxa de administração mensal e eventuais encargos.
+  - [ ] Tabela HTML simulando 2 propostas bancárias reais (Banco A com juros de 9,2% e CET de 10,6% vs. Banco B com juros de 9,5% e CET de 10,1% — mostrando qual realmente sai mais barato).
+  - [ ] Checklist prático de 5 itens para exigir na planilha CET antes de assinar o contrato.
+  - [ ] 5 FAQs integrados ao `GuideLayout` + CTA para `/`.
+
+##### - [ ] Tarefa 7.2.4: Criar `src/pages/guias/portabilidade-financiamento-imobiliario.astro`
+* **Rota:** `/guias/portabilidade-financiamento-imobiliario`
+* **Tema:** *Portabilidade de Financiamento Imobiliário: quando vale a pena e passo a passo*
+* **Tópicos Obrigatórios:**
+  - [ ] O que é a portabilidade de crédito (Resolução CMN/Banco Central), o que pode mudar (taxa de juros e seguros) e o que NÃO muda (valor do saldo devedor e prazo máximo restante).
+  - [ ] Custos envolvidos na migração: nova avaliação de engenharia e averbação no Cartório de Registro de Imóveis (cálculo do ponto de equilíbrio / *payback* em meses).
+  - [ ] Tabela HTML com exemplo numérico de economia ao reduzir o CET de 11,5% a.a. para 9,5% a.a. em um saldo de R$ 320.000.
+  - [ ] Passo a passo completo em 6 etapas (solicitar DED — Documento Descritivo de Crédito, cotar em outros bancos, contraproposta do banco atual e assinatura).
+  - [ ] 5 FAQs integrados ao `GuideLayout` + CTA para `/`.
+
+##### - [ ] Tarefa 7.2.5: Criar `src/pages/guias/custos-ocultos-compra-imovel.astro`
+* **Rota:** `/guias/custos-ocultos-compra-imovel`
+* **Tema:** *Seguros MIP e DFI, ITBI e Registro: os custos ocultos da compra do imóvel*
+* **Tópicos Obrigatórios:**
+  - [ ] Por que reservar de **4% a 6% do valor do imóvel** além da entrada para documentação e taxas iniciais.
+  - [ ] Explicação detalhada de **ITBI** (Imposto de Transmissão de Bens Imóveis, alíquotas de 2% a 3% e desconto de 50% no 1º imóvel pelo SFH), **Escritura/Registro em Cartório** e **Tarifa de Avaliação Bancária**.
+  - [ ] Explicação prática dos seguros obrigatórios mensais: **MIP** (Morte e Invalidez Permanente — cresce com a idade) e **DFI** (Danos Físicos ao Imóvel) e o direito à escolha de seguradora alternativa.
+  - [ ] Tabela HTML de orçamento real para a compra de um imóvel de R$ 400.000 (Entrada 20% + ITBI + Registro + Avaliação + Mudança/Reforma básica).
+  - [ ] 5 FAQs integrados ao `GuideLayout` + CTA para `/alugar-ou-financiar`.
+
+* - [ ] **Critério de Aceite da Sprint 7:** Executar `$env:ASTRO_TELEMETRY_DISABLED='1'; npm run build` e verificar que `/guias/index.html` e todas as 5 páginas `/guias/*/index.html` foram geradas em `dist/` e listadas em `dist/sitemap-0.xml`.
+
+---
+
+### - [ ] SPRINT 8: Nova Ferramenta — Calculadora Alugar vs. Financiar (`/alugar-ou-financiar`)
+
+* **Objetivo da Sprint:** Implementar uma segunda ferramenta interativa 100% Client-Side genuinamente distinta — o **Simulador Alugar vs. Financiar** — com motor matemático testado via Vitest, gráfico SVG comparativo de patrimônio líquido e página completa no modelo "Tool + Guide".
+* **Entregável Testável ao Final da Sprint:** Nova rota `/alugar-ou-financiar` funcionando em tempo real, 100% dos testes unitários passando (`npm run test`), build limpo (`npm run build`) e site com **15 páginas ricas** prontas para reenvio ao Google AdSense.
+
+---
+
+#### - [ ] História 8.1: Motor Matemático Alugar vs. Financiar 100% Client-Side + TDD (Vitest)
+> **Como** comprador indeciso entre comprar um imóvel financiado ou morar de aluguel investindo a diferença, **quero** simular a evolução patrimonial dos dois cenários mês a mês **para** saber qual opção gera maior patrimônio líquido no horizonte desejado.
+
+##### - [ ] Tarefa 8.1.1: Criar contrato imutável `src/lib/math/rentVsBuyTypes.ts`
+* **Conteúdo Exato de `src/lib/math/rentVsBuyTypes.ts`:**
+  ```typescript
+  import type { AmortizationSystem } from './types';
+
+  export interface RentVsBuyInput {
+    propertyValue: number;             // Valor do imóvel (R$) - ex: 400000
+    downPaymentPercent: number;        // Percentual de entrada (%) - ex: 20
+    purchaseCostsPercent: number;      // Custos de compra ITBI + Cartório (%) - ex: 4
+    annualInterestRate: number;        // Taxa efetiva anual do financiamento (%) - ex: 9.8
+    loanTermMonths: number;            // Prazo do financiamento (meses) - ex: 360
+    system: AmortizationSystem;        // 'SAC' | 'PRICE'
+    monthlyRent: number;               // Valor do aluguel mensal inicial (R$) - ex: 2000
+    annualRentAdjustment: number;      // Reajuste anual do aluguel / inflação (%) - ex: 5.0
+    annualPropertyAppreciation: number;// Valorização anual estimada do imóvel (%) - ex: 5.0
+    annualInvestmentReturn: number;    // Rendimento líquido anual dos investimentos (%) - ex: 9.5
+    horizonYears: number;              // Horizonte de comparação (anos, 1 a 30) - ex: 15
+  }
+
+  export interface RentVsBuyMonthRow {
+    month: number;
+    buyInstallment: number;            // Prestação paga no mês (0 se já quitado)
+    rentPaid: number;                  // Aluguel pago no mês (reajustado a cada 12 meses)
+    propertyEstimatedValue: number;    // Valor de mercado estimado do imóvel no mês
+    remainingLoanBalance: number;      // Saldo devedor restante no mês
+    buyNetWorth: number;               // Patrimônio líquido comprando (imóvel - saldo + excedente investido se parcela < aluguel)
+    rentNetWorth: number;              // Patrimônio líquido alugando (carteira investida acumulada)
+  }
+
+  export interface RentVsBuyResult {
+    input: RentVsBuyInput;
+    downPaymentAmount: number;
+    purchaseCostsAmount: number;
+    loanAmount: number;
+    horizonMonths: number;
+    finalBuyNetWorth: number;
+    finalRentNetWorth: number;
+    winner: 'BUY' | 'RENT' | 'TIE';
+    netWorthDifference: number;        // Math.abs(finalBuyNetWorth - finalRentNetWorth)
+    totalRentPaid: number;
+    totalLoanPaid: number;
+    breakEvenMonth: number | null;     // Primeiro mês em que buyNetWorth >= rentNetWorth (ou null se nunca ocorrer)
+    schedule: RentVsBuyMonthRow[];
+  }
+  ```
+
+##### - [ ] Tarefa 8.1.2: Implementar algoritmo puro `src/lib/math/rentVsBuy.ts`
+* **Regras Matemáticas Determinísticas (`simulateRentVsBuy(input: RentVsBuyInput): RentVsBuyResult`):**
+  - [ ] Calcular `downPaymentAmount = roundCurrency(input.propertyValue * (input.downPaymentPercent / 100))`, `purchaseCostsAmount = roundCurrency(input.propertyValue * (input.purchaseCostsPercent / 100))`, `loanAmount = roundCurrency(Math.max(0, input.propertyValue - downPaymentAmount))` e `horizonMonths = Math.max(12, Math.round(input.horizonYears) * 12)`.
+  - [ ] Reutilizar `simulateSchedule(...)` de `src/lib/math/simulator.ts` (sem aportes extras) para obter a tabela mensal exata do financiamento (`loanSchedule`) para `loanAmount`, `annualInterestRate`, `loanTermMonths` e `system`.
+  - [ ] Converter taxas anuais em taxas mensais equivalentes via `annualToMonthlyRate`: `monthlyAppreciation`, `monthlyInvestmentRate`.
+  - [ ] Inicializar:
+    * `currentPropertyValue = input.propertyValue`
+    * `currentRent = input.monthlyRent`
+    * `rentPortfolio = roundCurrency(downPaymentAmount + purchaseCostsAmount)` (quem aluga investe desde o dia 1 o dinheiro da entrada + custos de ITBI/registro que não gastou!)
+    * `buySidePortfolio = 0` (se em algum mês a parcela ficar menor que o aluguel, ou após quitar o imóvel, quem comprou investe essa sobra mensal!)
+  - [ ] Executar loop de `month = 1` até `horizonMonths`:
+    * A cada início de novo ano (`month > 1 && (month - 1) % 12 === 0`), reajustar `currentRent = roundCurrency(currentRent * (1 + input.annualRentAdjustment / 100))`.
+    * Atualizar valor do imóvel: `currentPropertyValue = roundCurrency(currentPropertyValue * (1 + monthlyAppreciation))`.
+    * Render ambas as carteiras de investimento:
+      * `rentPortfolio = roundCurrency(rentPortfolio * (1 + monthlyInvestmentRate))`
+      * `buySidePortfolio = roundCurrency(buySidePortfolio * (1 + monthlyInvestmentRate))`
+    * Obter prestação do mês (`buyInstallment = loanSchedule[month - 1]?.baseInstallment ?? 0`) e saldo devedor (`remainingLoanBalance = loanSchedule[month - 1]?.remainingBalance ?? 0`).
+    * Calcular fluxo mensal diferencial (`diff = roundCurrency(buyInstallment - currentRent)`):
+      * Se `diff > 0` (parcela > aluguel): quem aluga economiza `diff` e aporta em `rentPortfolio = roundCurrency(rentPortfolio + diff)`.
+      * Se `diff < 0` (aluguel > parcela): quem comprou economiza `Math.abs(diff)` e aporta em `buySidePortfolio = roundCurrency(buySidePortfolio + Math.abs(diff))`.
+    * Calcular patrimônios líquidos do mês:
+      * `buyNetWorth = roundCurrency(currentPropertyValue - remainingLoanBalance + buySidePortfolio)`
+      * `rentNetWorth = rentPortfolio`
+    * Registrar `breakEvenMonth` na primeira vez em que `buyNetWorth >= rentNetWorth`.
+    * Adicionar linha ao `schedule`.
+  - [ ] Determinar `winner` (`'BUY'` se `finalBuyNetWorth > finalRentNetWorth + 1`, `'RENT'` se `finalRentNetWorth > finalBuyNetWorth + 1`, senão `'TIE'`) e retornar `RentVsBuyResult`.
+
+##### - [ ] Tarefa 8.1.3: Criar suíte de testes unitários `src/lib/math/__tests__/rentVsBuy.test.ts`
+* **Cenários de Teste Obrigatórios (Marcar após passar no Vitest):**
+  - [ ] **Teste 1 (Entrada + Custos investidos no cenário Alugar):** Verificar que no mês 1 `rentNetWorth` já parte da entrada + ITBI/registro rendendo juros.
+  - [ ] **Teste 2 (Aluguel barato + Rendimento alto favorece Alugar):** Imóvel de R$ 500.000, aluguel R$ 1.500, juros 11% a.a., investimento 12% a.a., valorização 3% a.a. em 10 anos -> `winner === 'RENT'`.
+  - [ ] **Teste 3 (Aluguel caro + Valorização alta favorece Comprar):** Imóvel de R$ 350.000, aluguel R$ 3.500, juros 8% a.a., investimento 7% a.a., valorização 7% a.a. em 20 anos -> `winner === 'BUY'` e `breakEvenMonth !== null`.
+  - [ ] **Teste 4 (Reajuste anual do aluguel):** Verificar que no mês 13 `rentPaid` sofreu exatamente o reajuste `annualRentAdjustment`.
+  - [ ] **Teste 5 (Após quitação do financiamento):** Quando `horizonYears * 12 > loanTermMonths`, verificar que `buyInstallment === 0` e `remainingLoanBalance === 0` nos meses após a quitação.
+
+* - [ ] **Critério de Aceite da História 8.1:** Executar `npm run test` e obter 100% de aprovação nas 2 suítes (`simulator.test.ts` + `rentVsBuy.test.ts`).
+
+---
+
+#### - [ ] História 8.2: Interface Interativa Preact + Gráfico SVG + Rota SEO `/alugar-ou-financiar`
+> **Como** usuário, **quero** simular visualmente Alugar vs. Financiar com campos decimais fáceis de digitar, ver qual opção vence e acompanhar o gráfico de patrimônio líquido ao longo dos anos **para** tomar uma decisão embasada.
+
+##### - [ ] Tarefa 8.2.1: Extrair/reutilizar `NumericInput` e implementar `src/components/rent-vs-buy/RentVsBuyForm.tsx`
+* **Diretriz Anti-Alucinação:** Extrair o componente `NumericInput` de `InputForm.tsx` para `src/components/common/NumericInput.tsx` e reutilizá-lo em ambos os formulários (`InputForm.tsx` e `RentVsBuyForm.tsx`), garantindo suporte perfeito a `,` e `.` em todos os campos decimais sem duplicar código.
+* **Itens de Implementação da Tarefa 8.2.1:**
+  - [ ] Criar `src/components/common/NumericInput.tsx` e atualizar `InputForm.tsx` para importá-lo.
+  - [ ] Criar `src/components/rent-vs-buy/RentVsBuyForm.tsx` com 2 blocos claros: **Dados da Compra/Financiamento** (`Valor do Imóvel`, `Entrada %`, `Custos de Compra ITBI/Registro %`, `Taxa de Juros % a.a.`, `Prazo em Meses`, `Sistema SAC/Price`, `Valorização Anual %`) e **Dados do Aluguel e Investimentos** (`Aluguel Mensal Inicial R$`, `Reajuste Anual do Aluguel %`, `Rendimento Líquido Anual %`, `Horizonte de Comparação em Anos`).
+
+##### - [ ] Tarefa 8.2.2: Implementar `src/components/rent-vs-buy/RentVsBuySummary.tsx` e `src/components/rent-vs-buy/RentVsBuyChart.tsx`
+* **Itens de Implementação da Tarefa 8.2.2:**
+  - [ ] Criar `RentVsBuySummary.tsx`: Banner de veredito destacando qual opção venceu (`Comprar Financiado` vs. `Alugar e Investir`) e a diferença patrimonial (`formatBRL(result.netWorthDifference)`), além de 4 cards (Patrimônio Comprando, Patrimônio Alugando, Ponto de Equilíbrio / Break-even e Total Pago em Aluguel vs. Financiamento).
+  - [ ] Criar `RentVsBuyChart.tsx`: Gráfico SVG puro zero-dependência (`viewBox="0 0 700 280"`) comparando a curva de evolução de `buyNetWorth` (verde esmeralda) vs. `rentNetWorth` (azul sky) do mês 1 ao `horizonMonths`.
+
+##### - [ ] Tarefa 8.2.3: Implementar `src/components/rent-vs-buy/RentVsBuyContainer.tsx` e rota `src/pages/alugar-ou-financiar.astro`
+* **Itens de Implementação da Tarefa 8.2.3:**
+  - [ ] Criar `RentVsBuyContainer.tsx` gerenciando o estado inicial (`propertyValue: 400000`, `downPaymentPercent: 20`, `purchaseCostsPercent: 4`, `annualInterestRate: 9.8`, `loanTermMonths: 360`, `system: 'SAC'`, `monthlyRent: 2000`, `annualRentAdjustment: 5`, `annualPropertyAppreciation: 5`, `annualInvestmentReturn: 9.5`, `horizonYears: 15`) e integrando Form, Summary e Chart.
+  - [ ] Criar `src/pages/alugar-ou-financiar.astro` com SEO dedicado (`title: 'Calculadora Alugar ou Financiar Imóvel: Qual Compensa Mais? (2026)'`, `canonicalPath: '/alugar-ou-financiar'`), `<RentVsBuyContainer client:load />`, artigo educativo completo (1.200+ palavras explicando custo de oportunidade, regra do 0,5% do aluguel, impacto do ITBI e valorização imobiliária + links para os guias de `/guias`) e 5 FAQs integrados ao JSON-LD.
+
+---
+
+#### - [ ] História 8.3: Auditoria Final de Produção e Preparação para Reenvio ao Google AdSense
+> **Como** responsável pelo lançamento, **quero** validar todos os testes, tipos e as 15 URLs geradas no build **para** publicar na Cloudflare e reenviar o site ao Google AdSense com confiança.
+
+##### - [ ] Tarefa 8.3.1: Executar Bateria Completa de Validação e Deploy
+* **Checklist Obrigatório:**
+  - [ ] `npx tsc --noEmit` concluído com código de saída `0`.
+  - [ ] `npm run test` concluído com 100% de aprovação (`simulator.test.ts` + `rentVsBuy.test.ts`).
+  - [ ] `$env:ASTRO_TELEMETRY_DISABLED='1'; npm run build` concluído com `15 page(s) built`.
+  - [ ] Verificar em `dist/sitemap-0.xml` a presença de todas as 15 URLs (4 páginas de amortização + `/alugar-ou-financiar` + `/guias` + 5 guias + 4 institucionais).
+  - [ ] Verificar que nenhum HTML em `dist/` contém caixas vazias `"Espaço reservado"`.
+  - [ ] Realizar `git commit` e `git push origin main` para deploy automático no Cloudflare Pages.
+
+---
+
+## 4. Guia de Deploy no Cloudflare Pages e Pós-Implementação
+
+- [x] 1. Subir o repositório para o GitHub (`Weslley-S/amortiza-certo`).
+- [x] 2. Criar projeto no **Cloudflare Pages** conectado ao GitHub (`npm run build`, output `dist`, `NODE_VERSION = 20`).
+- [x] 3. Vincular o domínio `amortizacerto.com.br` no Registro.br apontando os nameservers para a Cloudflare.
+- [x] 4. Atualizar domínio definitivo em `astro.config.mjs`, `public/robots.txt`, `BaseLayout.astro`, `SeoMeta.astro`, `contato.astro` e ID do AdSense (`ca-pub-2368145066138428`) em `public/ads.txt` e `BaseLayout.astro`.
+- [ ] 5. Após concluir as Sprints 6, 7 e 8 e publicar no Cloudflare Pages, solicitar indexação das novas rotas (`/guias`, `/guias/*` e `/alugar-ou-financiar`) no **Google Search Console**.
+- [ ] 6. Confirmar a indexação das páginas no Google e clicar em **Solicitar revisão** novamente no painel do **Google AdSense**.
+- [ ] 7. Após aprovação do AdSense, ativar `enabled={true}` (com os blocos reais do AdSense) no componente `AdSlot.astro`.

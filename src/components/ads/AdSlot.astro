@@ -3,15 +3,22 @@ interface Props {
   slotId: string;
   format: 'horizontal' | 'rectangle' | 'in-article';
   label?: string;
+  enabled?: boolean;
   /**
    * ID numérico real do bloco de anúncios no Google AdSense (data-ad-slot).
-   * Enquanto não configurado (modo Auto Ads), o componente não renderiza
+   * Enquanto não configurado ou enquanto `enabled` for `false`, o componente não renderiza
    * caixas vazias de placeholder para proteger a qualidade SEO/AdSense e manter CLS = 0.
    */
   adUnitId?: string;
 }
 
-const { slotId, format, label = 'Publicidade', adUnitId } = Astro.props;
+const {
+  slotId,
+  format,
+  label = 'Publicidade',
+  enabled = false,
+  adUnitId,
+} = Astro.props;
 
 const formatClasses: Record<Props['format'], string> = {
   horizontal: 'min-h-[100px] sm:min-h-[90px] w-full max-w-[728px]',
@@ -23,7 +30,7 @@ const sizeClass = formatClasses[format];
 ---
 
 {
-  adUnitId && (
+  enabled && adUnitId && (
     <aside
       aria-label="Publicidade"
       class="my-6 flex flex-col items-center justify-center print:hidden"
