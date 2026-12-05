@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { SimulationInput } from '@/lib/math/types';
-import { formatMonthsToYearsAndMonths } from '@/lib/utils/formatters';
+import {
+  formatCurrencyInput,
+  formatMonthsToYearsAndMonths,
+  parseCurrencyInput,
+} from '@/lib/utils/formatters';
 
 interface InputFormProps {
   input: SimulationInput;
@@ -18,8 +22,82 @@ interface NumericInputProps {
   onValueChange: (val: number) => void;
 }
 
+interface CurrencyInputProps {
+  id: string;
+  value: number;
+  min: number;
+  max: number;
+  className: string;
+  onValueChange: (val: number) => void;
+}
+
 function formatNumberForInput(val: number): string {
   return String(val).replace('.', ',');
+}
+
+function CurrencyInput({
+  id,
+  value,
+  min,
+  max,
+  className,
+  onValueChange,
+}: CurrencyInputProps) {
+  const [text, setText] = useState<string>(() => formatCurrencyInput(value));
+  const [isFocused, setIsFocused] = useState(false);
+
+  // Sincroniza quando o valor muda externamente (ex.: presets ou URL)
+  useEffect(() => {
+    if (!isFocused) {
+      setText(formatCurrencyInput(value));
+    }
+  }, [value, isFocused]);
+
+  const moveCaretToEnd = (el: HTMLInputElement) => {
+    if (el.selectionStart === el.selectionEnd) {
+      const len = el.value.length;
+      el.setSelectionRange(len, len);
+    }
+  };
+
+  const handleInput = (el: HTMLInputElement) => {
+    const parsed = parseCurrencyInput(el.value);
+    const capped = Math.min(max, parsed);
+    const formatted = formatCurrencyInput(capped);
+
+    setText(formatted);
+    el.value = formatted;
+    const len = formatted.length;
+    el.setSelectionRange(len, len);
+
+    const clamped = Math.min(max, Math.max(min, capped));
+    onValueChange(clamped);
+  };
+
+  const handleBlur = () => {
+    setIsFocused(false);
+    const parsed = parseCurrencyInput(text);
+    const clamped = Math.min(max, Math.max(min, parsed));
+    onValueChange(clamped);
+    setText(formatCurrencyInput(clamped));
+  };
+
+  return (
+    <input
+      id={id}
+      type="text"
+      inputMode="numeric"
+      value={text}
+      onFocus={(e) => {
+        setIsFocused(true);
+        moveCaretToEnd(e.currentTarget);
+      }}
+      onClick={(e) => moveCaretToEnd(e.currentTarget)}
+      onInput={(e) => handleInput(e.currentTarget)}
+      onBlur={handleBlur}
+      class={className}
+    />
+  );
 }
 
 function NumericInput({
@@ -141,7 +219,7 @@ export default function InputForm({
           >
             Saldo Devedor / Valor Financiado (R$)
           </label>
-          <NumericInput
+          <CurrencyInput
             id="loan-amount"
             min={1000}
             max={50000000}
@@ -318,7 +396,7 @@ export default function InputForm({
             >
               Aporte Extra Recorrente (R$)
             </label>
-            <NumericInput
+            <CurrencyInput
               id="monthly-extra"
               min={0}
               max={50000000}
@@ -394,7 +472,7 @@ export default function InputForm({
             >
               Aporte Único / FGTS Pontual (R$)
             </label>
-            <NumericInput
+            <CurrencyInput
               id="lump-sum-payment"
               min={0}
               max={50000000}
@@ -433,7 +511,7 @@ export default function InputForm({
             >
               FGTS a cada 2 anos (R$)
             </label>
-            <NumericInput
+            <CurrencyInput
               id="recurring-fgts"
               min={0}
               max={50000000}

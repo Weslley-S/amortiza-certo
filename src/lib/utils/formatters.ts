@@ -3,6 +3,11 @@ const brlFormatter = new Intl.NumberFormat('pt-BR', {
   currency: 'BRL',
 });
 
+const currencyMaskFormatter = new Intl.NumberFormat('pt-BR', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
 const percentFormatter = new Intl.NumberFormat('pt-BR', {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
@@ -13,6 +18,26 @@ const percentFormatter = new Intl.NumberFormat('pt-BR', {
  */
 export function formatBRL(value: number): string {
   return brlFormatter.format(value);
+}
+
+/**
+ * Formata um valor numérico para exibição em inputs com máscara monetária (ex.: "R$ 300.000,00").
+ */
+export function formatCurrencyInput(value: number): string {
+  const safeValue = Number.isFinite(value) && value >= 0 ? value : 0;
+  return `R$ ${currencyMaskFormatter.format(safeValue)}`;
+}
+
+/**
+ * Converte o texto digitado em um input com máscara monetária (centavos da direita para a esquerda)
+ * para seu valor numérico em reais.
+ */
+export function parseCurrencyInput(raw: string): number {
+  const digits = raw.replace(/\D/g, '');
+  if (!digits) {
+    return 0;
+  }
+  return Number(digits) / 100;
 }
 
 /**

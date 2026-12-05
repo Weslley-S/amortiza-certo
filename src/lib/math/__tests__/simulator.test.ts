@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { formatCurrencyInput, parseCurrencyInput } from '@/lib/utils/formatters';
 import { runFullComparison, simulateSchedule } from '../simulator';
 import type { SimulationInput } from '../types';
 
@@ -111,5 +112,17 @@ describe('Motor Financeiro de Amortização (SAC e Price)', () => {
     expect(result.withExtras.schedule[11].extraAmortization).toBe(6000);
     expect(result.withExtras.actualMonths).toBeLessThan(200);
     expect(result.interestSaved).toBeGreaterThan(100000);
+  });
+
+  it('Teste 7 (Máscara Monetária): formata e converte valores em BRL corretamente', () => {
+    expect(formatCurrencyInput(300000)).toBe('R$ 300.000,00');
+    expect(formatCurrencyInput(500)).toBe('R$ 500,00');
+    expect(formatCurrencyInput(0)).toBe('R$ 0,00');
+    expect(formatCurrencyInput(1234.56)).toBe('R$ 1.234,56');
+
+    expect(parseCurrencyInput('R$ 300.000,00')).toBe(300000);
+    expect(parseCurrencyInput('R$ 1.234,56')).toBe(1234.56);
+    expect(parseCurrencyInput('50000')).toBe(500);
+    expect(parseCurrencyInput('')).toBe(0);
   });
 });
