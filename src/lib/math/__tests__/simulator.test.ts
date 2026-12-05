@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatCurrencyInput, parseCurrencyInput } from '@/lib/utils/formatters';
+import { formatCurrencyInput, parseCurrencyInput } from '../../utils/formatters';
 import { runFullComparison, simulateSchedule } from '../simulator';
 import type { SimulationInput } from '../types';
 
