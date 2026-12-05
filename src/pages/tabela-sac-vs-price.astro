@@ -35,9 +35,14 @@ const sacPriceFaqs: FaqItem[] = [
 ---
 
 <BaseLayout
-  title="Tabela SAC vs Price: Simulador Comparativo de Financiamento Imobiliário"
+  title="Tabela SAC vs Price: Simulador Comparativo de Financiamento | Amortiza Certo"
   description="Compare lado a lado a Tabela SAC e a Tabela Price. Veja a diferença no valor da primeira parcela, última prestação e total de juros pagos no financiamento."
   canonicalPath="/tabela-sac-vs-price"
+  pageType="calculator"
+  breadcrumbs={[
+    { name: 'Início', path: '/' },
+    { name: 'Tabela SAC vs. Price', path: '/tabela-sac-vs-price' },
+  ]}
   faqs={sacPriceFaqs}
 >
   <section class="mb-6">

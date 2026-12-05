@@ -1,17 +1,27 @@
 ---
 import SeoMeta from '@/components/seo/SeoMeta.astro';
-import JsonLdSchema, { type FaqItem } from '@/components/seo/JsonLdSchema.astro';
+import JsonLdSchema, {
+  type BreadcrumbItem,
+  type FaqItem,
+  type SchemaPageType,
+} from '@/components/seo/JsonLdSchema.astro';
 import Header from '@/components/common/Header.astro';
 import Footer from '@/components/common/Footer.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
 import CookieConsent from '@/components/common/CookieConsent.astro';
 import AdSlot from '@/components/ads/AdSlot.astro';
+import { buildCanonicalUrl, SITE_URL } from '@/lib/utils/seo';
 
 interface Props {
   title: string;
   description: string;
   canonicalPath: string;
   ogType?: 'website' | 'article';
+  pageType?: SchemaPageType;
+  noindex?: boolean;
+  showAds?: boolean;
   faqs?: FaqItem[];
+  breadcrumbs?: BreadcrumbItem[];
 }
 
 const {
@@ -19,11 +29,15 @@ const {
   description,
   canonicalPath,
   ogType = 'website',
+  pageType = 'calculator',
+  noindex = false,
+  showAds = true,
   faqs = [],
+  breadcrumbs = [],
 } = Astro.props;
 
-const siteBase = Astro.site ?? new URL('https://amortizacerto.com.br');
-const canonicalUrl = new URL(canonicalPath, siteBase).href;
+const siteBase = Astro.site ?? SITE_URL;
+const canonicalUrl = buildCanonicalUrl(canonicalPath, siteBase);
 ---
 
 <!doctype html>
@@ -31,30 +45,39 @@ const canonicalUrl = new URL(canonicalPath, siteBase).href;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <SeoMeta
       title={title}
       description={description}
       canonicalPath={canonicalPath}
       ogType={ogType}
+      noindex={noindex}
     />
     <JsonLdSchema
       appName={title}
       appDescription={description}
       canonicalUrl={canonicalUrl}
+      pageType={pageType}
       faqs={faqs}
+      breadcrumbs={breadcrumbs}
     />
     <meta name="google-adsense-account" content="ca-pub-2368145066138428" />
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2368145066138428"
-      crossorigin="anonymous"
-    ></script>
+    {
+      showAds && (
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2368145066138428"
+          crossorigin="anonymous"
+        />
+      )
+    }
   </head>
   <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans antialiased">
     <Header />
-    <AdSlot slotId="top-leaderboard" format="horizontal" />
+    {showAds && <AdSlot slotId="top-leaderboard" format="horizontal" />}
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+      <Breadcrumbs items={breadcrumbs} />
       <slot />
     </main>
     <Footer />

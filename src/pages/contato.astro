@@ -1,20 +1,26 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import RelatedCalculators from '@/components/common/RelatedCalculators.astro';
 ---
 
 <BaseLayout
-  title="Contato | Calculadora de Amortização"
-  description="Entre em contato com a equipe da Calculadora de Amortização para tirar dúvidas, relatar erros de cálculo ou enviar sugestões de melhorias."
+  title="Contato e Suporte | Amortiza Certo"
+  description="Entre em contato com a equipe do Amortiza Certo para tirar dúvidas sobre o funcionamento dos simuladores, relatar divergências ou enviar sugestões."
   canonicalPath="/contato"
-  ogType="article"
+  pageType="contact"
+  showAds={false}
+  breadcrumbs={[
+    { name: 'Início', path: '/' },
+    { name: 'Contato', path: '/contato' },
+  ]}
 >
   <article class="prose prose-slate max-w-4xl mx-auto bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 shadow-sm">
     <h1>Contato</h1>
 
     <p>
-      Valorizamos muito o retorno de quem utiliza a <strong>Calculadora de Amortização</strong> no dia a dia.
-      Se você identificou qualquer inconsistência, deseja sugerir uma nova funcionalidade ou tratar de parcerias institucionais,
-      utilize o nosso canal oficial de atendimento:
+      Valorizamos o retorno de quem utiliza os simuladores do <strong>Amortiza Certo</strong> para planejar a quitação do financiamento imobiliário.
+      Caso você tenha identificado alguma divergência matemática, queira sugerir uma nova funcionalidade ou tratar de parcerias institucionais,
+      utilize nosso canal oficial de atendimento:
     </p>
 
     <div class="not-prose my-6 rounded-xl border border-emerald-200 bg-emerald-50/70 p-6">
@@ -22,29 +28,36 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
         E-mail Institucional
       </p>
       <p class="mt-2 text-lg sm:text-xl font-bold text-slate-900">
+        <Fragment set:html={'<!--email_off-->'} />
         <a
           href="mailto:contato@amortizacerto.com.br"
           class="text-emerald-700 hover:text-emerald-800 underline underline-offset-4"
         >
           contato@amortizacerto.com.br
         </a>
+        <Fragment set:html={'<!--/email_off-->'} />
       </p>
       <p class="mt-2 text-sm text-slate-600">
         Tempo médio de resposta: até 2 dias úteis.
       </p>
     </div>
 
-    <h2>Orientações antes de enviar sua mensagem</h2>
+    <h2>Como agilizar o atendimento da sua mensagem</h2>
     <ul>
       <li>
-        <strong>Relato de divergências ou bugs:</strong> sempre que possível, utilize o botão <em>"Copiar Link desta Simulação"</em> na calculadora e envie a URL completa junto com a descrição do cenário esperado.
+        <strong>Relato de divergências ou dúvidas de cálculo:</strong> utilize o botão <em>"Copiar Link desta Simulação"</em> disponível em qualquer calculadora do site e cole a URL gerada no corpo do e-mail, informando também qual resultado o aplicativo do seu banco apresentou.
       </li>
       <li>
-        <strong>Atendimento bancário:</strong> não possuímos vínculo com a Caixa Econômica Federal ou bancos privados, portanto não temos acesso a contratos individuais, boletos ou saldos de FGTS.
+        <strong>Diferenças por TR, seguros (MIP/DFI) e tarifas:</strong> lembre-se de que os boletos bancários incluem seguros habitacionais variáveis por idade, taxa de administração mensal e atualização pela Taxa Referencial (TR) ou IPCA. Confira mais detalhes em nossa página <a href="/sobre">Sobre e Metodologia</a>.
       </li>
       <li>
-        <strong>Consultoria financeira:</strong> conforme nossos <a href="/termos-de-uso">Termos de Uso</a>, não prestamos aconselhamento financeiro personalizado ou individualizado por e-mail.
+        <strong>Sem vínculo bancário:</strong> o Amortiza Certo é uma plataforma educativa independente e não possui acesso a contratos individuais, emissão de boletos ou saldos de FGTS junto à Caixa Econômica Federal ou bancos privados.
+      </li>
+      <li>
+        <strong>Caráter educativo:</strong> conforme nossos <a href="/termos-de-uso">Termos de Uso</a>, não realizamos consultoria financeira ou jurídica individualizada por e-mail.
       </li>
     </ul>
+
+    <RelatedCalculators />
   </article>
 </BaseLayout>

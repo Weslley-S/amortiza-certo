@@ -3,10 +3,16 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Termos de Uso | Calculadora de Amortização"
-  description="Leia os Termos de Uso da Calculadora de Amortização: natureza educativa das simulações e isenção de responsabilidade sobre taxas bancárias, seguros e indexadores."
+  title="Termos de Uso | Amortiza Certo"
+  description="Leia os Termos de Uso do Amortiza Certo: natureza educativa das simulações e isenção de responsabilidade sobre taxas bancárias, seguros e indexadores."
   canonicalPath="/termos-de-uso"
-  ogType="article"
+  pageType="legal"
+  noindex={true}
+  showAds={false}
+  breadcrumbs={[
+    { name: 'Início', path: '/' },
+    { name: 'Termos de Uso', path: '/termos-de-uso' },
+  ]}
 >
   <article class="prose prose-slate max-w-4xl mx-auto bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 shadow-sm">
     <h1>Termos de Uso</h1>

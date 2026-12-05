@@ -3,9 +3,15 @@ interface Props {
   slotId: string;
   format: 'horizontal' | 'rectangle' | 'in-article';
   label?: string;
+  /**
+   * ID numérico real do bloco de anúncios no Google AdSense (data-ad-slot).
+   * Enquanto não configurado (modo Auto Ads), o componente não renderiza
+   * caixas vazias de placeholder para proteger a qualidade SEO/AdSense e manter CLS = 0.
+   */
+  adUnitId?: string;
 }
 
-const { slotId, format, label = 'Publicidade' } = Astro.props;
+const { slotId, format, label = 'Publicidade', adUnitId } = Astro.props;
 
 const formatClasses: Record<Props['format'], string> = {
   horizontal: 'min-h-[100px] sm:min-h-[90px] w-full max-w-[728px]',
@@ -16,13 +22,31 @@ const formatClasses: Record<Props['format'], string> = {
 const sizeClass = formatClasses[format];
 ---
 
-<aside aria-label="Publicidade" class="my-6 flex flex-col items-center justify-center print:hidden">
-  <span class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">{label}</span>
-  <div
-    data-ad-slot={slotId}
-    class={`border border-dashed border-slate-200 bg-slate-50/60 rounded-lg flex items-center justify-center text-xs text-slate-400 ${sizeClass}`}
-  >
-    <!-- Espaço reservado para Google AdSense (prevenção de CLS) -->
-    <span>Espaço reservado ({format})</span>
-  </div>
-</aside>
+{
+  adUnitId && (
+    <aside
+      aria-label="Publicidade"
+      class="my-6 flex flex-col items-center justify-center print:hidden"
+    >
+      <span class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">
+        {label}
+      </span>
+      <div
+        data-ad-position={slotId}
+        class={`flex items-center justify-center overflow-hidden ${sizeClass}`}
+      >
+        <ins
+          class="adsbygoogle"
+          style="display:block;width:100%"
+          data-ad-client="ca-pub-2368145066138428"
+          data-ad-slot={adUnitId}
+          data-ad-format={format === 'in-article' ? 'fluid' : 'auto'}
+          data-full-width-responsive="true"
+        />
+        <script is:inline>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </div>
+    </aside>
+  )
+}

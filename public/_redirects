@@ -1,0 +1,4 @@
+# Redirecionamentos estáticos permanentes (Cloudflare Pages)
+/sitemap.xml /sitemap-index.xml 301
+/calculadora-amortizacao-fgts /amortizar-com-fgts 301
+/simulador-tabela-sac /tabela-sac-vs-price 301
