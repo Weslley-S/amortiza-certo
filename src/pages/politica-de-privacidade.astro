@@ -3,10 +3,16 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Política de Privacidade e Cookies | Calculadora de Amortização"
-  description="Saiba como a Calculadora de Amortização protege sua privacidade com processamento 100% local, uso de cookies do Google AdSense e conformidade com a LGPD."
+  title="Política de Privacidade e Cookies | Amortiza Certo"
+  description="Saiba como o Amortiza Certo protege sua privacidade com processamento 100% local, uso de cookies do Google AdSense e conformidade com a LGPD."
   canonicalPath="/politica-de-privacidade"
-  ogType="article"
+  pageType="legal"
+  noindex={true}
+  showAds={false}
+  breadcrumbs={[
+    { name: 'Início', path: '/' },
+    { name: 'Política de Privacidade', path: '/politica-de-privacidade' },
+  ]}
 >
   <article class="prose prose-slate max-w-4xl mx-auto bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 shadow-sm">
     <h1>Política de Privacidade</h1>

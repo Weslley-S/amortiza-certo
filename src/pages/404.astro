@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import RelatedCalculators from '@/components/common/RelatedCalculators.astro';
+---
+
+<BaseLayout
+  title="Página Não Encontrada (404) | Amortiza Certo"
+  description="A página que você procurou não foi encontrada. Acesse gratuitamente nossos simuladores de amortização imobiliária SAC, Price e FGTS."
+  canonicalPath="/404"
+  pageType="none"
+  noindex={true}
+  showAds={false}
+>
+  <section class="max-w-4xl mx-auto bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 shadow-sm">
+    <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200">
+      Erro 404
+    </span>
+    <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+      Página não encontrada
+    </h1>
+    <p class="mt-2 text-slate-600 text-sm sm:text-base leading-relaxed">
+      O endereço acessado pode ter sido movido ou digitado incorretamente. Escolha abaixo um dos nossos simuladores gratuitos para continuar seu planejamento financeiro:
+    </p>
+
+    <RelatedCalculators heading="Escolha um Simulador para Continuar" />
+  </section>
+</BaseLayout>

@@ -1,57 +1,73 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import RelatedCalculators from '@/components/common/RelatedCalculators.astro';
 ---
 
 <BaseLayout
-  title="Sobre e Metodologia de Cálculo | Calculadora de Amortização"
-  description="Conheça a missão da Calculadora de Amortização e a metodologia matemática oficial (SAC, Price e aportes extras) utilizada em nossas simulações."
+  title="Sobre e Metodologia de Cálculo | Amortiza Certo"
+  description="Conheça a missão do Amortiza Certo e a metodologia matemática oficial (SAC, Price, aportes extras e FGTS) utilizada em nossas simulações de financiamento."
   canonicalPath="/sobre"
-  ogType="article"
+  pageType="about"
+  showAds={false}
+  breadcrumbs={[
+    { name: 'Início', path: '/' },
+    { name: 'Sobre e Metodologia', path: '/sobre' },
+  ]}
 >
   <article class="prose prose-slate max-w-4xl mx-auto bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 shadow-sm">
-    <h1>Sobre a Calculadora de Amortização</h1>
+    <h1>Sobre o Amortiza Certo e Nossa Metodologia</h1>
 
     <p>
-      A <strong>Calculadora de Amortização</strong> nasceu com um objetivo simples: democratizar o acesso à matemática financeira de longo prazo,
-      permitindo que qualquer pessoa compreenda, em segundos e sem planilhas complexas, o verdadeiro custo dos juros de um financiamento imobiliário
-      e o poder transformador das amortizações antecipadas.
+      O <strong>Amortiza Certo</strong> nasceu com um objetivo claro: democratizar o acesso à matemática financeira de longo prazo no Brasil,
+      permitindo que qualquer mutuário compreenda, em segundos e sem planilhas complexas, o verdadeiro custo dos juros de um financiamento imobiliário
+      e o poder transformador das amortizações extraordinárias.
     </p>
 
     <h2>Nossa Missão e Compromisso com a Privacidade</h2>
     <p>
-      Acreditamos que ferramentas de educação financeira devem ser <strong>gratuitas, rápidas e livres de fricção</strong>. Por isso:
+      Acreditamos que ferramentas de educação financeira devem ser <strong>gratuitas, transparentes e livres de fricção</strong>. Por isso:
     </p>
     <ul>
-      <li>Não exigimos cadastro, CPF, e-mail ou telefone para liberar resultados;</li>
-      <li>Toda a simulação ocorre <strong>100% no seu navegador</strong>, garantindo privacidade absoluta sobre seus valores;</li>
-      <li>O projeto é sustentado de forma transparente por publicidade digital não intrusiva.</li>
+      <li>Não exigimos cadastro, CPF, e-mail ou telefone para liberar resultados completos;</li>
+      <li>Toda a simulação roda <strong>100% localmente no seu navegador</strong>, garantindo sigilo absoluto sobre seus valores;</li>
+      <li>O projeto é mantido de forma independente, sem vínculo comercial com bancos ou corretoras de crédito.</li>
     </ul>
 
-    <h2>Metodologia Matemática Utilizada</h2>
+    <h2>Metodologia Matemática e Fórmulas Auditáveis</h2>
     <p>
-      Nosso motor de cálculo segue rigorosamente as equações clássicas da matemática financeira adotadas pelo Sistema Financeiro de Habitação (SFH) e pelo Sistema Financeiro Imobiliário (SFI):
+      Nosso motor financeiro é validado por testes automatizados e segue rigorosamente as equações clássicas adotadas pelo Sistema Financeiro de Habitação (SFH) e pelo Sistema Financeiro Imobiliário (SFI):
     </p>
     <ul>
       <li>
-        <strong>Conversão de Taxa Efetiva:</strong> A taxa de juros anual informada (<em>i_anual</em>) é convertida para a taxa mensal equivalente através da equivalência composta:
-        <code>i_mensal = (1 + i_anual)^(1/12) - 1</code>.
+        <strong>Conversão de Taxa Efetiva Anual para Mensal:</strong> A taxa anual informada (<em>i_anual</em>) é convertida pela equivalência de juros compostos:
+        <code>i_mensal = (1 + i_anual)^(1/12) - 1</code>, refletindo o critério exato dos contratos bancários brasileiros.
       </li>
       <li>
-        <strong>Sistema de Amortização Constante (SAC):</strong> O principal é dividido igualmente pelo número de meses restante, gerando parcelas decrescentes conforme o saldo devedor cai.
+        <strong>Sistema de Amortização Constante (Tabela SAC):</strong> O saldo devedor é dividido igualmente pelo número de meses remanescentes, resultando em cota fixa de amortização e prestações decrescentes mês a mês.
       </li>
       <li>
-        <strong>Sistema Francês de Amortização (Tabela Price):</strong> A prestação base é calculada pela fórmula de série uniforme de pagamentos, mantendo o valor constante ao longo do prazo original.
+        <strong>Sistema Francês de Amortização (Tabela Price):</strong> A prestação base é calculada pela fórmula de série uniforme (anuidade pós-antecipada), mantendo o valor da parcela constante e aumentando gradualmente a fração amortizada.
       </li>
       <li>
-        <strong>Amortizações Extraordinárias e Recálculo:</strong> Todos os aportes extras (mensais, pontuais ou FGTS bienal) abatem diretamente o saldo devedor.
-        Na opção <em>Reduzir Prazo</em>, o ritmo de amortização/prestação é preservado para antecipar a quitação; na opção <em>Reduzir Parcela</em>, o saldo remanescente é redistribuído pelo prazo restante original.
+        <strong>Amortizações Extraordinárias e Uso de FGTS:</strong> Aportes mensais recorrentes, pagamentos únicos e saques bienais do FGTS (a cada 24 meses) são abatidos integralmente do saldo devedor após o pagamento da parcela regular do mês.
+      </li>
+      <li>
+        <strong>Recálculo por Prazo vs. Parcela:</strong> Na estratégia <em>Reduzir Prazo</em>, preserva-se o ritmo original de pagamento para eliminar prestações futuras; na estratégia <em>Reduzir Valor da Parcela</em>, recalcula-se a cota de amortização (SAC) ou a prestação fixa (Price) pelo prazo remanescente original.
       </li>
     </ul>
 
-    <h2>Transparência</h2>
+    <h2>Limitações Conhecidas da Simulação</h2>
     <p>
-      Encontrou alguma oportunidade de melhoria ou deseja sugerir novos simuladores? Entre em contato conosco pela página de{' '}
+      Para manter a clareza comparativa entre estratégias de amortização, os cálculos focam exclusivamente na evolução do principal e dos juros efetivos.
+      Contratos reais possuem encargos acessórios variáveis — como seguros obrigatórios (MIP e DFI), tarifa administrativa mensal e correção monetária (TR, IPCA ou poupança) — que devem ser conferidos diretamente no demonstrativo atualizado do seu banco.
+    </p>
+
+    <h2>Transparência e Atendimento</h2>
+    <p>
+      Encontrou alguma oportunidade de melhoria ou deseja sugerir novos recursos? Fale conosco pela página de{' '}
       <a href="/contato">Contato</a>.
     </p>
+
+    <RelatedCalculators />
   </article>
 </BaseLayout>

@@ -35,9 +35,14 @@ const fgtsFaqs: FaqItem[] = [
 ---
 
 <BaseLayout
-  title="Simulador de Amortização com FGTS: Prazo ou Parcela (Regras Atualizadas)"
+  title="Simulador de Amortização com FGTS: Prazo ou Parcela | Amortiza Certo"
   description="Calcule quanto seu financiamento reduz ao usar o saldo do FGTS a cada 2 anos ou em aporte único. Entenda as regras de interstício e desconto nas parcelas."
   canonicalPath="/amortizar-com-fgts"
+  pageType="calculator"
+  breadcrumbs={[
+    { name: 'Início', path: '/' },
+    { name: 'Amortizar com FGTS', path: '/amortizar-com-fgts' },
+  ]}
   faqs={fgtsFaqs}
 >
   <section class="mb-6">

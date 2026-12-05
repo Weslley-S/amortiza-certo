@@ -1,5 +1,7 @@
 ---
-const currentPath = Astro.url.pathname;
+import { normalizeRoutePath, SITE_BRAND } from '@/lib/utils/seo';
+
+const currentPath = normalizeRoutePath(Astro.url.pathname);
 
 const navLinks = [
   { href: '/', label: 'Calculadora Geral' },
@@ -10,7 +12,7 @@ const navLinks = [
 
 const isActive = (href: string) => {
   if (href === '/') return currentPath === '/';
-  return currentPath.startsWith(href);
+  return currentPath === href || currentPath.startsWith(`${href}/`);
 };
 ---
 
@@ -18,10 +20,13 @@ const isActive = (href: string) => {
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
     <a
       href="/"
-      class="flex items-center gap-2.5 text-slate-900 font-bold text-lg tracking-tight hover:text-emerald-700 transition-colors"
+      class="flex items-center gap-2.5 text-slate-900 hover:text-emerald-700 transition-colors"
     >
       <img src="/favicon.svg" alt="" width="28" height="28" class="w-7 h-7 rounded-md shrink-0" />
-      <span>Calculadora de Amortização</span>
+      <span class="flex flex-col leading-tight">
+        <span class="font-extrabold text-base sm:text-lg tracking-tight">{SITE_BRAND}</span>
+        <span class="text-[11px] font-medium text-slate-500">Calculadora de Amortização</span>
+      </span>
     </a>
 
     <nav aria-label="Navegação principal" class="flex flex-wrap items-center gap-1.5 sm:gap-2">

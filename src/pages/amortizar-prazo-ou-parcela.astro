@@ -35,9 +35,14 @@ const prazoParcelaFaqs: FaqItem[] = [
 ---
 
 <BaseLayout
-  title="Amortizar no Prazo ou na Parcela? Simulador do que Vale Mais a Pena"
+  title="Amortizar no Prazo ou na Parcela? Simulador Comparativo | Amortiza Certo"
   description="Descubra matematicamente se compensa mais amortizar reduzindo o prazo ou o valor da prestação mensal do seu financiamento imobiliário."
   canonicalPath="/amortizar-prazo-ou-parcela"
+  pageType="calculator"
+  breadcrumbs={[
+    { name: 'Início', path: '/' },
+    { name: 'Amortizar no Prazo ou na Parcela?', path: '/amortizar-prazo-ou-parcela' },
+  ]}
   faqs={prazoParcelaFaqs}
 >
   <section class="mb-6">

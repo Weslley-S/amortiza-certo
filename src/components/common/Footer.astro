@@ -1,4 +1,6 @@
 ---
+import { SITE_BRAND } from '@/lib/utils/seo';
+
 const currentYear = new Date().getFullYear();
 
 const simulatorLinks = [
@@ -22,7 +24,7 @@ const legalLinks = [
       <div>
         <a href="/" class="inline-flex items-center gap-2 text-slate-900 font-bold text-base">
           <img src="/favicon.svg" alt="" width="24" height="24" class="w-6 h-6 rounded" />
-          <span>Calculadora de Amortização</span>
+          <span>{SITE_BRAND} — Calculadora de Amortização</span>
         </a>
         <p class="mt-3 text-sm text-slate-600 leading-relaxed">
           Ferramenta 100% gratuita e client-side para simular financiamentos imobiliários, comparar sistemas SAC e Price e planejar aportes extras.
@@ -69,7 +71,7 @@ const legalLinks = [
         <strong>Aviso Legal:</strong> As simulações deste site têm caráter meramente informativo e educacional, não substituindo o cálculo oficial da sua instituição financeira.
       </p>
       <p>
-        © {currentYear} Calculadora de Amortização. Todos os direitos reservados.
+        © {currentYear} {SITE_BRAND} (amortizacerto.com.br). Todos os direitos reservados.
       </p>
     </div>
   </div>

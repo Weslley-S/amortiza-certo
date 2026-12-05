@@ -1,51 +1,154 @@
 ---
-export interface FaqItem {
-  question: string;
-  answer: string;
-}
+import {
+  buildCanonicalUrl,
+  SITE_BRAND,
+  SITE_FULL_NAME,
+  SITE_URL,
+  type BreadcrumbItem,
+  type FaqItem,
+  type SchemaPageType,
+} from '@/lib/utils/seo';
+
+export type { BreadcrumbItem, FaqItem, SchemaPageType };
 
 interface Props {
   appName: string;
   appDescription: string;
   canonicalUrl: string;
+  pageType?: SchemaPageType;
   faqs?: FaqItem[];
+  breadcrumbs?: BreadcrumbItem[];
 }
 
-const { appName, appDescription, canonicalUrl, faqs = [] } = Astro.props;
+const {
+  appName,
+  appDescription,
+  canonicalUrl,
+  pageType = 'calculator',
+  faqs = [],
+  breadcrumbs = [],
+} = Astro.props;
 
-const webAppSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebApplication',
-  name: appName,
-  description: appDescription,
-  url: canonicalUrl,
-  applicationCategory: 'FinanceApplication',
-  operatingSystem: 'All',
-  browserRequirements: 'Requires JavaScript',
-  inLanguage: 'pt-BR',
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'BRL',
-  },
-};
+const siteBase = Astro.site ?? SITE_URL;
+const rootUrl = buildCanonicalUrl('/', siteBase);
+const orgId = `${SITE_URL}/#organization`;
+const websiteId = `${SITE_URL}/#website`;
 
-const faqSchema =
-  faqs.length > 0
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: faqs.map((item) => ({
-          '@type': 'Question',
-          name: item.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: item.answer,
-          },
-        })),
-      }
-    : null;
+const schemas: Record<string, unknown>[] = [];
+
+if (pageType === 'home') {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': orgId,
+    name: SITE_BRAND,
+    alternateName: 'Calculadora de Amortização Imobiliária',
+    url: rootUrl,
+    logo: new URL('/favicon.svg', siteBase).href,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      email: 'contato@amortizacerto.com.br',
+      contactType: 'customer support',
+      availableLanguage: 'Portuguese',
+    },
+  });
+
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': websiteId,
+    name: SITE_FULL_NAME,
+    url: rootUrl,
+    inLanguage: 'pt-BR',
+    publisher: {
+      '@id': orgId,
+    },
+  });
+}
+
+if (pageType === 'home' || pageType === 'calculator') {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: appName,
+    description: appDescription,
+    url: canonicalUrl,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'All',
+    browserRequirements: 'Requires JavaScript',
+    isAccessibleForFree: true,
+    inLanguage: 'pt-BR',
+    isPartOf: {
+      '@id': websiteId,
+    },
+    provider: {
+      '@id': orgId,
+    },
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'BRL',
+    },
+  });
+} else if (
+  pageType === 'about' ||
+  pageType === 'contact' ||
+  pageType === 'legal'
+) {
+  const webPageSchemaType =
+    pageType === 'about'
+      ? 'AboutPage'
+      : pageType === 'contact'
+        ? 'ContactPage'
+        : 'WebPage';
+
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': webPageSchemaType,
+    name: appName,
+    description: appDescription,
+    url: canonicalUrl,
+    inLanguage: 'pt-BR',
+    isPartOf: {
+      '@id': websiteId,
+    },
+  });
+}
+
+if (breadcrumbs.length > 1) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((crumb, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: crumb.name,
+      item: buildCanonicalUrl(crumb.path, siteBase),
+    })),
+  });
+}
+
+if (faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  });
+}
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
-{faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+{
+  schemas.map((schemaObj) => (
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(schemaObj)}
+    />
+  ))
+}
