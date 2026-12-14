@@ -1,0 +1,172 @@
+---
+import GuideLayout from '@/layouts/GuideLayout.astro';
+import type { FaqItem } from '@/components/seo/JsonLdSchema.astro';
+import { GUIDES } from '@/data/guides';
+
+const guide = GUIDES.find((g) => g.slug === 'portabilidade-financiamento-imobiliario')!;
+
+const faqs: FaqItem[] = [
+  {
+    question: 'O banco atual pode impedir ou cobrar multa pela portabilidade do meu financiamento?',
+    answer:
+      'Não. A portabilidade de crédito é um direito garantido pela Resolução CMN nº 4.292/2013 (atualizada pela Resolução CMN nº 5.057) do Banco Central. O banco de origem não pode cobrar multa nem recusar o fornecimento do Documento Descritivo de Crédito (DED), embora possa apresentar uma contraproposta com taxa menor para tentar reter você como cliente.',
+  },
+  {
+    question: 'Na portabilidade eu posso aumentar o prazo do financiamento ou pegar dinheiro extra?',
+    answer:
+      'Não. Pela regra da portabilidade pura no Banco Central, o valor do saldo devedor transferido e o prazo máximo restante do contrato não podem ser maiores do que os do contrato original. Você pode manter o prazo restante ou reduzi-lo, mas não estendê-lo nem solicitar troco (refinanciamento com garantia de imóvel).',
+  },
+  {
+    question: 'Preciso pagar ITBI novamente ao fazer a portabilidade do imóvel?',
+    answer:
+      'Não há cobrança de ITBI na portabilidade, pois não existe compra e venda nem transferência de propriedade do imóvel. O único custo cartorário é a averbação da sub-rogação da dívida (troca do credor fiduciário) na matrícula do imóvel no Cartório de Registro de Imóveis, além da eventual tarifa de avaliação de engenharia do novo banco.',
+  },
+  {
+    question: 'Quanto tempo leva todo o processo de portabilidade até a primeira parcela no novo banco?',
+    answer:
+      'Em média, o processo completo leva entre 30 e 60 dias corridos. Após a entrega da documentação e solicitação oficial, o banco atual tem até 5 dias úteis para tentar uma contraproposta; depois da liquidação entre os bancos, ocorrem a vistoria e o registro da averbação no cartório.',
+  },
+  {
+    question: 'A partir de qual diferença de taxa vale a pena fazer a portabilidade?',
+    answer:
+      'Como referência prática, uma redução de pelo menos 0,8% a 1,0% ao ano no CET já costuma gerar economia suficiente para pagar os custos de cartório e avaliação em menos de 12 meses em saldos acima de R$ 200 mil. Quanto maior o saldo devedor e o prazo restante, maior o benefício mesmo para quedas menores na taxa.',
+  },
+];
+---
+
+<GuideLayout
+  title={guide.title}
+  description={guide.description}
+  canonicalPath={guide.href}
+  category={guide.category}
+  readingMinutes={guide.readingMinutes}
+  publishedDate={guide.publishedDate}
+  faqs={faqs}
+  ctaHref="/"
+  ctaLabel="Simular economia com juros menores"
+>
+  <h2>O que é a portabilidade de financiamento imobiliário?</h2>
+  <p>
+    Muita gente assina um financiamento imobiliário durante um ciclo de juros altos e acredita que ficará presa àquela taxa por 30 anos.
+    Felizmente, no Brasil existe a <strong>portabilidade de crédito imobiliário</strong> — um mecanismo regulado pelo Banco Central
+    (Resolução CMN nº 4.292 e atualizações) que permite transferir sua dívida de um banco caro para outro banco que ofereça condições mais vantajosas.
+  </p>
+  <p>
+    Na prática, o novo banco quita o seu saldo devedor integralmente junto ao banco antigo e assume o contrato com a nova taxa de juros negociada.
+    Para saber se a troca realmente compensa, é fundamental entender o que muda, o que permanece fixo e quais são os custos de transição.
+  </p>
+
+  <h3>O que PODE mudar na portabilidade</h3>
+  <ul>
+    <li><strong>Taxa de juros efetiva:</strong> redução da taxa anual de juros cobrada sobre o saldo devedor.</li>
+    <li><strong>Apólice dos seguros obrigatórios (MIP e DFI) e tarifas mensais:</strong> o novo banco pode oferecer seguros mais baratos e isenção de tarifa administrativa, derrubando ainda mais o <a href="/guias/o-que-e-cet-financiamento">CET do contrato</a>.</li>
+    <li><strong>Redução de prazo:</strong> se quiser, você pode aproveitar a prestação mais baixa para encurtar o número de meses restantes.</li>
+  </ul>
+
+  <h3>O que NÃO pode mudar</h3>
+  <ul>
+    <li><strong>Saldo devedor:</strong> o valor transferido é exatamente o saldo devedor apurado na data da liquidação (sem acréscimo de capital novo).</li>
+    <li><strong>Prazo máximo restante:</strong> se faltam 280 meses no contrato atual, o novo contrato não pode ter mais do que 280 meses.</li>
+  </ul>
+
+  <h2>Custos da migração e cálculo do ponto de equilíbrio (Payback)</h2>
+  <p>
+    Embora não exista multa de saída nem cobrança de ITBI, a portabilidade não é totalmente gratuita. Antes de migrar, coloque na ponta do lápis duas despesas principais:
+  </p>
+  <ol>
+    <li><strong>Tarifa de avaliação de engenharia do novo banco:</strong> o banco de destino normalmente exige nova vistoria para confirmar o valor de mercado do imóvel (cerca de R$ 2.500 a R$ 3.500, embora alguns bancos isentem essa taxa em campanhas promocionais).</li>
+    <li><strong>Averbação no Cartório de Registro de Imóveis:</strong> é necessário atualizar a matrícula do imóvel informando que o credor da alienação fiduciária mudou (custo tabelado por estado, geralmente entre R$ 1.200 e R$ 2.800 dependendo do saldo devedor).</li>
+  </ol>
+  <p>
+    Para descobrir se vale a pena, basta calcular o <strong>ponto de equilíbrio (payback)</strong>:
+  </p>
+  <pre><code>Payback (meses) = Custo Total da Migração ÷ Economia Mensal na Parcela</code></pre>
+  <p>
+    Se você gastar R$ 4.800,00 entre avaliação e cartório para economizar R$ 480,00 por mês na prestação, o custo da troca se paga em exatamente
+    <strong>10 meses</strong>. A partir do 11º mês até o final do contrato, toda a economia vai direto para o seu bolso.
+  </p>
+
+  <h2>Exemplo numérico: CET de 11,5% a.a. para 9,5% a.a. em saldo de R$ 320.000</h2>
+  <p>
+    Considere um mutuário que possui um saldo devedor de <strong>R$ 320.000,00</strong>, com <strong>300 meses (25 anos)</strong> restantes na Tabela SAC,
+    pagando um CET de <strong>11,50% ao ano</strong>, e recebe uma proposta de portabilidade para um CET de <strong>9,50% ao ano</strong>
+    com custo de migração estimado em R$ 4.500,00:
+  </p>
+
+  <div class="overflow-x-auto not-prose my-6 rounded-xl border border-slate-200">
+    <table class="min-w-full divide-y divide-slate-200 text-sm text-left">
+      <thead class="bg-slate-50 text-slate-700 font-semibold">
+        <tr>
+          <th scope="col" class="px-4 py-3">Indicador Financeiro</th>
+          <th scope="col" class="px-4 py-3">Contrato Atual (CET 11,5% a.a.)</th>
+          <th scope="col" class="px-4 py-3">Novo Banco (CET 9,5% a.a.)</th>
+          <th scope="col" class="px-4 py-3">Diferença / Economia</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100 text-slate-700">
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">Saldo Devedor Transferido</td>
+          <td class="px-4 py-3">R$ 320.000,00</td>
+          <td class="px-4 py-3">R$ 320.000,00</td>
+          <td class="px-4 py-3">Mantido igual</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">1ª Parcela após Portabilidade</td>
+          <td class="px-4 py-3">~R$ 3.980,00</td>
+          <td class="px-4 py-3 text-emerald-700 font-semibold">~R$ 3.491,00</td>
+          <td class="px-4 py-3 text-emerald-700 font-semibold">-R$ 489,00 / mês no início</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">Custo de Migração (Avaliação + Cartório)</td>
+          <td class="px-4 py-3">R$ 0,00</td>
+          <td class="px-4 py-3">~R$ 4.500,00</td>
+          <td class="px-4 py-3">Payback em ~9,5 meses</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">Juros Totais Restantes (25 anos)</td>
+          <td class="px-4 py-3">~R$ 442.000,00</td>
+          <td class="px-4 py-3 text-emerald-700 font-semibold">~R$ 367.000,00</td>
+          <td class="px-4 py-3 text-emerald-700 font-semibold">Economia de ~R$ 75.000,00</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Nesse exemplo, uma diferença de 2 pontos percentuais no CET gera uma economia aproximada de <strong>R$ 75.000,00 em juros</strong>
+    ao longo dos 25 anos — e ainda maior se o mutuário continuar pagando os mesmos R$ 3.980,00 originais aplicando os R$ 489,00 economizados como
+    amortização extra mensal!
+  </p>
+
+  <h2>Passo a passo completo da portabilidade em 6 etapas</h2>
+  <ol>
+    <li>
+      <strong>1. Solicite o DED (Documento Descritivo de Crédito) ao banco atual:</strong>
+      peça pelo aplicativo, central de atendimento ou agência o documento oficial com o saldo devedor atualizado, a taxa de juros, o sistema (SAC/Price), o indexador (<a href="/guias/tr-ipca-ou-poupanca">TR ou IPCA</a>) e o prazo restante. O banco é obrigado a fornecer em até 1 dia útil.
+    </li>
+    <li>
+      <strong>2. Faça cotações em 2 ou 3 bancos concorrentes:</strong>
+      envie seu DED e comprovantes de renda para os bancos concorrentes solicitando a simulação oficial do CET completo para o mesmo saldo e prazo.
+    </li>
+    <li>
+      <strong>3. Aproveite a contraproposta de retenção do banco atual:</strong>
+      ao formalizar o pedido de portabilidade pelo banco de destino, o banco atual recebe uma notificação eletrônica e tem até <strong>5 dias úteis</strong> para oferecer uma redução de taxa para você não sair. Muitas vezes você consegue a redução sem precisar gastar com cartório nem avaliação!
+    </li>
+    <li>
+      <strong>4. Avaliação do imóvel e análise jurídica:</strong>
+      caso o banco atual não cubra a proposta, o novo banco agenda a vistoria do imóvel e valida a matrícula atualizada no cartório.
+    </li>
+    <li>
+      <strong>5. Assinatura do novo contrato e quitação eletrônica (STR):</strong>
+      você assina o instrumento particular com o novo banco, que transfere o valor exato da dívida para o banco antigo via Sistema de Transferência de Reservas.
+    </li>
+    <li>
+      <strong>6. Registro da averbação no Cartório de Imóveis:</strong>
+      por fim, o contrato averbado é entregue ao novo banco e as parcelas seguintes passam a vencer na nova instituição com a taxa reduzida.
+    </li>
+  </ol>
+
+  <p>
+    Dica final: se você já conseguiu reduzir a taxa com a portabilidade, use a folga gerada na prestação mensal para acelerar ainda mais a quitação no nosso simulador principal, ou avalie no guia <a href="/guias/amortizar-ou-investir">Amortizar ou Investir</a> qual destino rende mais para suas economias.
+  </p>
+</GuideLayout>

@@ -1,0 +1,178 @@
+---
+import GuideLayout from '@/layouts/GuideLayout.astro';
+import type { FaqItem } from '@/components/seo/JsonLdSchema.astro';
+import { GUIDES } from '@/data/guides';
+
+const guide = GUIDES.find((g) => g.slug === 'o-que-e-cet-financiamento')!;
+
+const faqs: FaqItem[] = [
+  {
+    question: 'O banco é obrigado a informar o CET antes de eu assinar o financiamento?',
+    answer:
+      'Sim. Por determinação do Banco Central e do Conselho Monetário Nacional (Resolução CMN nº 3.517), todas as instituições financeiras são obrigadas a entregar a planilha detalhada do Custo Efetivo Total (CET) ao cliente antes da contratação, discriminando cada encargo em reais e em percentual.',
+  },
+  {
+    question: 'Por que o CET de uma pessoa de 55 anos é maior do que o de uma pessoa de 28 anos no mesmo banco?',
+    answer:
+      'Porque um dos principais componentes do CET é o Seguro de Morte e Invalidez Permanente (MIP), cuja alíquota mensal é calculada de acordo com a faixa etária do mutuário. Quanto maior a idade, maior o prêmio do seguro MIP e, consequentemente, maior o CET final da operação, mesmo que a taxa de juros básica seja idêntica.',
+  },
+  {
+    question: 'A correção pela TR ou pelo IPCA já está incluída no CET mostrado na simulação?',
+    answer:
+      'Não integralmente. Como a variação futura da TR ou do IPCA é desconhecida no momento da assinatura, a planilha oficial do CET calcula o custo com base na taxa de juros contratada mais seguros e tarifas conhecidas, assumindo índice de correção zero (ou projetado). Por isso, ao comparar contratos, verifique sempre se ambos usam o mesmo indexador.',
+  },
+  {
+    question: 'Tarifas como seguro residencial extra ou título de capitalização podem entrar no CET?',
+    answer:
+      'Produtos não obrigatórios (como título de capitalização, seguro de vida avulso ou cartão de crédito) não devem ser exigidos para liberar o financiamento — essa prática configura venda casada, proibida pelo Código de Defesa do Consumidor. Apenas os seguros habitacionais obrigatórios (MIP e DFI) e tarifas previstas em norma podem compor o custo obrigatório.',
+  },
+  {
+    question: 'Posso usar o CET para comparar se vale mais a pena amortizar ou investir?',
+    answer:
+      'Sim! O CET é exatamente a taxa de referência que você deve comparar com o rendimento líquido (após Imposto de Renda) de aplicações como Tesouro Selic ou CDB. Se o seu CET anual é maior do que o retorno líquido dos investimentos conservadores, amortizar a dívida gera ganho financeiro garantido.',
+  },
+];
+---
+
+<GuideLayout
+  title={guide.title}
+  description={guide.description}
+  canonicalPath={guide.href}
+  category={guide.category}
+  readingMinutes={guide.readingMinutes}
+  publishedDate={guide.publishedDate}
+  faqs={faqs}
+  ctaHref="/"
+  ctaLabel="Simular minha amortização no site"
+>
+  <h2>Por que olhar apenas para a "taxa de juros" pode custar caro</h2>
+  <p>
+    Ao cotar um financiamento imobiliário em dois ou três bancos diferentes, é muito comum receber uma proposta com
+    "juros promocionais" de <strong>9,20% ao ano</strong> em uma instituição e <strong>9,50% ao ano</strong> em outra.
+    À primeira vista, a escolha parece óbvia: o banco de 9,20% seria mais barato.
+  </p>
+  <p>
+    Na prática do crédito habitacional brasileiro, essa comparação apressada é uma das armadilhas mais frequentes.
+    Isso porque a taxa de juros de vitrine representa apenas uma parte do que você realmente desembolsa todo mês no boleto.
+    Para evitar comparações enganosas, o Banco Central criou um indicador único e obrigatório chamado
+    <strong>CET — Custo Efetivo Total</strong>.
+  </p>
+
+  <h2>Diferença entre Taxa Nominal, Taxa Efetiva e CET</h2>
+  <p>
+    Antes de analisar uma planilha bancária, vale distinguir com clareza três termos técnicos que costumam aparecer lado a lado nas simulações:
+  </p>
+  <ul>
+    <li>
+      <strong>Taxa Nominal Anual:</strong> é uma taxa de referência simples (por exemplo, 9,00% ao ano com capitalização mensal proporcional de 0,75% ao mês, que na prática equivale a 9,38% efetivos ao ano). Alguns contratos antigos e tabelas do SFH informam primeiro a taxa nominal.
+    </li>
+    <li>
+      <strong>Taxa Efetiva de Juros:</strong> é a taxa real dos juros compostos aplicada sobre o saldo devedor ao longo de 12 meses, já considerando a capitalização mensal (por exemplo, 9,38% ao ano). É essa taxa que determina a parte de juros puros da prestação.
+    </li>
+    <li>
+      <strong>CET (Custo Efetivo Total):</strong> instituído pela <strong>Resolução CMN nº 3.517/2007</strong> do Banco Central, o CET expressa em uma única taxa anual o custo global da operação, somando aos juros efetivos todos os seguros obrigatórios, tarifas administrativas, custos de avaliação e encargos cobrados do cliente.
+    </li>
+  </ul>
+
+  <h2>Todos os componentes que entram no cálculo do CET</h2>
+  <p>
+    Quando você solicita a planilha do CET ao gerente ou correspondente bancário, o sistema calcula a taxa interna de retorno de todos os fluxos pagos por você do dia da assinatura até a última parcela. Entram nessa conta:
+  </p>
+  <ol>
+    <li>
+      <strong>Juros efetivos do financiamento:</strong> a remuneração principal do capital emprestado pelo banco.
+    </li>
+    <li>
+      <strong>Seguro MIP (Morte e Invalidez Permanente):</strong> seguro obrigatório que quita o saldo devedor (proporcional à renda pactuada) em caso de falecimento ou invalidez permanente do comprador. Seu valor varia conforme a idade de cada proponente e incide sobre o saldo devedor.
+    </li>
+    <li>
+      <strong>Seguro DFI (Danos Físicos ao Imóvel):</strong> seguro obrigatório que protege o imóvel contra incêndio, explosão, desmoronamento ou alagamento. Incide sobre o valor de avaliação do imóvel (geralmente entre 0,015% e 0,035% ao mês).
+    </li>
+    <li>
+      <strong>Taxa de Administração Mensal (TSA / Tarifa de Manutenção):</strong> cobrança fixa mensal (em alguns bancos, R$ 25,00 por mês; em outros, isenta) para manutenção operacional do contrato habitacional.
+    </li>
+    <li>
+      <strong>Tarifa de Avaliação de Engenharia e Análise Jurídica:</strong> valor cobrado na contratação para vistoria do imóvel pelo engenheiro credenciado e análise documental (costuma ficar entre R$ 2.500 e R$ 3.800 dependendo da instituição).
+    </li>
+    <li>
+      <strong>Eventuais custos iniciais financiados:</strong> caso você opte por incluir despesas de cartório e ITBI dentro do saldo financiado (quando o banco permite até o limite de 5% do valor do imóvel), esses valores também influenciam o CET.
+    </li>
+  </ol>
+
+  <h2>Simulação real: Banco A (juros 9,2% e CET 10,6%) vs. Banco B (juros 9,5% e CET 10,1%)</h2>
+  <p>
+    Veja na tabela abaixo um exemplo prático muito comum para um financiamento de <strong>R$ 300.000,00</strong> na Tabela SAC,
+    em <strong>360 meses</strong> (30 anos), para um comprador de 42 anos:
+  </p>
+
+  <div class="overflow-x-auto not-prose my-6 rounded-xl border border-slate-200">
+    <table class="min-w-full divide-y divide-slate-200 text-sm text-left">
+      <thead class="bg-slate-50 text-slate-700 font-semibold">
+        <tr>
+          <th scope="col" class="px-4 py-3">Item da Proposta</th>
+          <th scope="col" class="px-4 py-3">Banco A ("Juros Menores")</th>
+          <th scope="col" class="px-4 py-3">Banco B ("CET Menor")</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100 text-slate-700">
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">Taxa de Juros Efetiva Anual</td>
+          <td class="px-4 py-3 text-emerald-700 font-semibold">9,20% a.a.</td>
+          <td class="px-4 py-3">9,50% a.a.</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">Seguros Obrigatórios (MIP + DFI) no 1º mês</td>
+          <td class="px-4 py-3">R$ 245,00 / mês (apólice cara)</td>
+          <td class="px-4 py-3 text-emerald-700 font-semibold">R$ 118,00 / mês</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">Tarifa de Administração Mensal</td>
+          <td class="px-4 py-3">R$ 25,00 / mês</td>
+          <td class="px-4 py-3 text-emerald-700 font-semibold">R$ 0,00 (isento)</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">Tarifa de Avaliação do Imóvel</td>
+          <td class="px-4 py-3">R$ 3.600,00</td>
+          <td class="px-4 py-3">R$ 2.900,00</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">1ª Prestação Total (Boleto)</td>
+          <td class="px-4 py-3">~R$ 3.311,00</td>
+          <td class="px-4 py-3 text-emerald-700 font-semibold">~R$ 3.229,00</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">CET Anual Real</td>
+          <td class="px-4 py-3 text-rose-700 font-semibold">10,60% a.a.</td>
+          <td class="px-4 py-3 text-emerald-700 font-semibold">10,10% a.a.</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">Diferença estimada ao fim do contrato</td>
+          <td class="px-4 py-3 text-rose-700">~R$ 29.000,00 mais caro</td>
+          <td class="px-4 py-3 text-emerald-700 font-semibold">Economia de ~R$ 29.000,00</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    O resultado é claro: embora o <strong>Banco A</strong> tenha anunciado uma taxa de juros de vitrine 0,30 ponto percentual menor,
+    suas apólices de seguro mais caras e a tarifa mensal elevaram o <strong>CET para 10,60% a.a.</strong> — tornando o boleto mensal mais pesado
+    e gerando um custo extra de cerca de <strong>R$ 29.000,00</strong> em comparação ao <strong>Banco B</strong> (CET de 10,10% a.a.).
+  </p>
+
+  <h2>Checklist de 5 itens para exigir na planilha CET antes de assinar</h2>
+  <p>
+    Nunca tome decisão com base apenas em uma captura de tela de simulador informal. Antes de assinar o contrato ou avançar com a vistoria, exija o documento oficial do CET e confira estes 5 pontos:
+  </p>
+  <ol>
+    <li><strong>Mesmo valor, prazo e sistema nas propostas comparadas:</strong> certifique-se de que todos os bancos simularam exatamente o mesmo valor financiado, o mesmo número de meses (ex.: 360) e o mesmo sistema (SAC ou Price).</li>
+    <li><strong>Indexador idêntico:</strong> verifique se todas as propostas usam o mesmo índice de correção (por exemplo, todas em <a href="/guias/tr-ipca-ou-poupanca">TR + Taxa Fixa</a>), pois o CET base não embute a inflação futura do IPCA.</li>
+    <li><strong>Valor discriminado de MIP e DFI no 1º mês e evolução por idade:</strong> confira quanto está pagando pelos seguros e lembre-se de que você tem direito legal de apresentar apólice de seguradora externa caso a do banco esteja muito acima do mercado.</li>
+    <li><strong>Ausência de produtos extras ("venda casada"):</strong> confirme que não há seguro residencial paralelo, seguro prestamista extra ou título de capitalização somado às parcelas ou exigido como condição para reduzir a taxa.</li>
+    <li><strong>Tarifas iniciais à vista:</strong> some a tarifa de avaliação de engenharia e eventuais taxas de relacionamento exigidas na abertura da conta para saber o custo real de entrada — veja também nosso guia de <a href="/guias/custos-ocultos-compra-imovel">custos ocultos na compra do imóvel</a>.</li>
+  </ol>
+
+  <p>
+    Com o CET real em mãos, você também pode usar a nossa calculadora principal para descobrir em quantos anos a menos consegue quitar o contrato fazendo aportes extras ou comparar se compensa <a href="/guias/amortizar-ou-investir">amortizar o financiamento ou investir</a>.
+  </p>
+</GuideLayout>

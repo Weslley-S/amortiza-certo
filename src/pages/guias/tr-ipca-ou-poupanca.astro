@@ -1,0 +1,186 @@
+---
+import GuideLayout from '@/layouts/GuideLayout.astro';
+import type { FaqItem } from '@/components/seo/JsonLdSchema.astro';
+import { GUIDES } from '@/data/guides';
+
+const guide = GUIDES.find((g) => g.slug === 'tr-ipca-ou-poupanca')!;
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Por que o saldo devedor sobe mesmo pagando todas as parcelas em dia na linha IPCA?',
+    answer:
+      'Porque nos contratos corrigidos pelo IPCA (ou pela TR), o banco aplica primeiro o índice de correção monetária sobre o saldo devedor total antes de calcular a amortização e os juros do mês. Se a inflação acumulada em 12 meses for de 8% e você amortizou apenas 3,3% do principal no ano na Tabela SAC, o saldo devedor termina o ano maior do que começou.',
+  },
+  {
+    question: 'Qual é o indexador mais seguro para financiamentos de 20 a 30 anos?',
+    answer:
+      'Para a grande maioria das famílias assalariadas, a modalidade TR + Taxa Fixa (ou Taxa Fixa pura, quando disponível a juros competitivos) é a mais previsível. A Taxa Referencial (TR) tem variação historicamente muito baixa (entre 0% e ~2% ao ano), protegendo o orçamento contra choques inflacionários repentinos.',
+  },
+  {
+    question: 'Como funciona o limite da Poupança no financiamento atrelado à Poupança + Taxa Fixa?',
+    answer:
+      'Pela regra oficial da caderneta de poupança, quando a taxa Selic está acima de 8,5% ao ano, o rendimento da poupança fica travado em 6,17% ao ano + TR. Já quando a Selic cai para 8,5% ou menos, a poupança passa a render 70% da Selic + TR. Assim, esse financiamento possui um "teto" natural para a parcela caso a Selic dispare, mas também fica mais barato se a Selic cair bastante.',
+  },
+  {
+    question: 'Posso trocar de IPCA para TR depois de assinar o contrato?',
+    answer:
+      'O mesmo banco raramente altera o indexador de um contrato já assinado, mas você pode realizar uma portabilidade de financiamento imobiliário para outra instituição financeira que ofereça contrato em TR + Taxa Fixa, desde que a nova proposta seja aprovada na análise de crédito.',
+  },
+  {
+    question: 'Amortizações extras ajudam a neutralizar o risco da TR ou do IPCA?',
+    answer:
+      'Sim. Como a correção monetária incide percentualmente sobre o saldo devedor remanescente, quanto mais rápido você reduz esse saldo com amortizações extraordinárias (recursos próprios ou FGTS), menor será o impacto financeiro de qualquer índice de correção nos anos seguintes.',
+  },
+];
+---
+
+<GuideLayout
+  title={guide.title}
+  description={guide.description}
+  canonicalPath={guide.href}
+  category={guide.category}
+  readingMinutes={guide.readingMinutes}
+  publishedDate={guide.publishedDate}
+  faqs={faqs}
+  ctaHref="/"
+  ctaLabel="Simular impacto no meu financiamento"
+>
+  <h2>O que é o indexador e por que ele muda o saldo devedor</h2>
+  <p>
+    Ao assinar um financiamento imobiliário no Brasil, o comprador costuma focar apenas na taxa de juros anual anunciada pelo banco
+    (por exemplo, 9,5% ao ano) e no sistema de amortização (SAC ou Price). No entanto, existe um terceiro elemento contratual que pode
+    tornar a dívida muito mais cara ou imprevisível ao longo de 20 ou 30 anos: o <strong>indexador de correção monetária</strong>.
+  </p>
+  <p>
+    Muita gente imagina que o indexador só corrige o valor da prestação. Na prática, o mecanismo contábil funciona em uma ordem bem mais sensível:
+    <strong>todo mês, antes de calcular a sua parcela, o banco corrige o saldo devedor inteiro pelo índice do contrato</strong> (seja TR ou IPCA).
+    Somente depois dessa atualização monetária é que são calculados os juros e a cota de amortização do mês.
+  </p>
+  <p>
+    Isso significa que, em períodos de inflação elevada, um financiamento corrigido por um índice volátil sofre um efeito duplo:
+    o saldo devedor cresce antes do pagamento e a parcela mensal sobe sobre esse saldo maior. Por isso, entender cada modalidade antes
+    de fechar negócio (ou ao avaliar uma <a href="/guias/portabilidade-financiamento-imobiliario">portabilidade de financiamento</a>) é decisivo para a saúde financeira da família.
+  </p>
+
+  <h2>As 4 modalidades disponíveis no mercado brasileiro</h2>
+
+  <h3>1. TR + Taxa Fixa (O padrão tradicional do SFH)</h3>
+  <p>
+    É a linha mais popular da Caixa Econômica Federal e dos grandes bancos privados. Nela, o contrato combina uma taxa fixa de juros
+    (por exemplo, 9,5% a 10,9% a.a.) com a atualização mensal pela <strong>Taxa Referencial (TR)</strong>.
+  </p>
+  <p>
+    Calculada pelo Banco Central a partir da remuneração dos depósitos a prazo, a TR permaneceu zerada durante vários anos quando a Selic esteve baixa
+    e, mesmo com a Selic em dois dígitos (10% a 14% a.a.), costuma variar apenas entre <strong>0,8% e 2,2% ao ano</strong>.
+    Na prática, a variação mensal é suave e permite planejar o orçamento familiar com alta previsibilidade.
+  </p>
+
+  <h3>2. IPCA + Taxa Fixa (Menor parcela inicial, maior risco de estresse)</h3>
+  <p>
+    Criada para oferecer juros nominais iniciais aparentemente muito atrativos (como IPCA + 3,5% a 5,5% ao ano), essa linha corrige o saldo devedor
+    mensalmente pela inflação oficial do país medida pelo IBGE.
+  </p>
+  <p>
+    O risco está na assimetria: em momentos de calmaria econômica (IPCA abaixo de 4% ao ano), a parcela é baixa e competitiva.
+    Porém, se o país enfrentar um choque inflacionário (IPCA de 7% a 10% ao ano, como ocorreu em 2021–2022), o saldo devedor dispara,
+    as prestações sobem rapidamente e o mutuário pode perceber que, mesmo pagando em dia, sua dívida cresceu em vez de diminuir.
+  </p>
+
+  <h3>3. Poupança + Taxa Fixa (Modelo híbrido atrelado à Selic)</h3>
+  <p>
+    Nessa modalidade, a taxa de juros do contrato é composta por uma margem fixa do banco (ex.: 3,5% a 4,5% a.a.) somada ao rendimento da caderneta de poupança
+    (além da TR sobre o saldo devedor). Pela legislação brasileira:
+  </p>
+  <ul>
+    <li>Quando a <strong>Selic está acima de 8,5% a.a.</strong>, a poupança fica travada em <strong>6,17% a.a. + TR</strong>. Assim, uma linha de "Poupança + 4%" custa cerca de <strong>10,17% a.a. + TR</strong>, mesmo que a Selic suba para 14%.</li>
+    <li>Quando a <strong>Selic cai para 8,5% a.a. ou menos</strong>, a poupança passa a render <strong>70% da Selic + TR</strong>, reduzindo automaticamente a parcela do seu financiamento sem precisar renegociar o contrato.</li>
+  </ul>
+
+  <h3>4. Taxa Fixa Pura (Sem indexador de correção)</h3>
+  <p>
+    Alguns bancos oferecem periodicamente linhas 100% prefixadas (sem TR nem IPCA). Nelas, você sabe exatamente, até o último centavo,
+    qual será cada uma das 360 parcelas da primeira à última. Como o banco assume todo o risco de inflação e de juros futuros por décadas,
+    a taxa fixa pura costuma ser cobrada com um prêmio mais alto (geralmente 1 a 2 pontos percentuais acima da linha TR + Taxa Fixa).
+  </p>
+
+  <h2>Tabela comparativa dos 4 indexadores</h2>
+
+  <div class="overflow-x-auto not-prose my-6 rounded-xl border border-slate-200">
+    <table class="min-w-full divide-y divide-slate-200 text-sm text-left">
+      <thead class="bg-slate-50 text-slate-700 font-semibold">
+        <tr>
+          <th scope="col" class="px-4 py-3">Modalidade</th>
+          <th scope="col" class="px-4 py-3">Previsibilidade</th>
+          <th scope="col" class="px-4 py-3">Risco de Disparada da Parcela</th>
+          <th scope="col" class="px-4 py-3">Comportamento com Selic Alta / Baixa</th>
+          <th scope="col" class="px-4 py-3">Perfil Indicado</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100 text-slate-700">
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">TR + Taxa Fixa</td>
+          <td class="px-4 py-3 text-emerald-700 font-semibold">Alta</td>
+          <td class="px-4 py-3">Muito baixo</td>
+          <td class="px-4 py-3">Sobe pouco com Selic alta; zera com Selic baixa</td>
+          <td class="px-4 py-3">Maioria das famílias (longo prazo)</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">IPCA + Taxa Fixa</td>
+          <td class="px-4 py-3 text-rose-700 font-semibold">Baixa</td>
+          <td class="px-4 py-3 text-rose-700 font-semibold">Alto (sensível à inflação)</td>
+          <td class="px-4 py-3">Independe direto da Selic; segue a inflação oficial</td>
+          <td class="px-4 py-3">Quem pretende quitar rápido (3 a 5 anos)</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">Poupança + Taxa Fixa</td>
+          <td class="px-4 py-3">Média-Alta</td>
+          <td class="px-4 py-3">Limitado (teto de 6,17% + TR)</td>
+          <td class="px-4 py-3">Trava no teto com Selic &gt; 8,5%; cai se Selic cair abaixo</td>
+          <td class="px-4 py-3">Quem aposta em queda estrutural dos juros</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">Taxa Fixa Pura</td>
+          <td class="px-4 py-3 text-emerald-700 font-semibold">Máxima (100%)</td>
+          <td class="px-4 py-3">Zero</td>
+          <td class="px-4 py-3">Não sofre nenhuma alteração com Selic ou inflação</td>
+          <td class="px-4 py-3">Quem exige parcela imutável e aceita taxa maior</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Simulação numérica de estresse: Saldo de R$ 300.000 em 1 ano</h2>
+  <p>
+    Para enxergar o impacto concreto no bolso, vamos simular o primeiro ano de um financiamento de <strong>R$ 300.000,00</strong> na Tabela SAC
+    (prazo de <strong>360 meses</strong>, amortização regular de R$ 833,33/mês = R$ 10.000,00 abatidos no ano) em dois cenários distintos:
+  </p>
+
+  <h3>Cenário A: Contrato TR + 9,5% a.a. (com TR acumulada de 1,5% no ano)</h3>
+  <ul>
+    <li><strong>Saldo inicial:</strong> R$ 300.000,00</li>
+    <li><strong>Correção aproximada pela TR (1,5% sobre o saldo médio):</strong> ~R$ 4.425,00 adicionados ao longo do ano.</li>
+    <li><strong>Amortização regular paga nas 12 parcelas:</strong> ~R$ 10.075,00.</li>
+    <li><strong>Saldo devedor ao final de 12 meses:</strong> aproximadamente <strong>R$ 294.350,00</strong>.</li>
+    <li><strong>Resultado:</strong> a dívida caiu cerca de R$ 5.650,00 no primeiro ano, e a parcela praticamente não sofreu saltos bruscos.</li>
+  </ul>
+
+  <h3>Cenário B: Contrato IPCA + 4,5% a.a. (em um ano de estresse com IPCA a 8,0%)</h3>
+  <ul>
+    <li><strong>Saldo inicial:</strong> R$ 300.000,00</li>
+    <li><strong>Correção pelo IPCA (8,0% sobre o saldo médio):</strong> ~R$ 24.000,00 adicionados ao saldo devedor no ano.</li>
+    <li><strong>Amortização regular paga nas 12 parcelas:</strong> ~R$ 10.400,00.</li>
+    <li><strong>Saldo devedor ao final de 12 meses:</strong> aproximadamente <strong>R$ 313.600,00</strong>.</li>
+    <li><strong>Resultado:</strong> mesmo pagando todas as 12 prestações rigorosamente em dia, o mutuário termina o primeiro ano devendo <strong>R$ 13.600,00 a mais</strong> do que no dia em que assinou o contrato — além de ver sua parcela mensal subir cerca de 8% de um ano para o outro.</li>
+  </ul>
+  <p>
+    Esse fenômeno é chamado no mercado de <strong>amortização negativa em termos nominais</strong>. Embora a parcela inicial do IPCA seja menor,
+    um único biênio de inflação alta pode corroer anos de pagamentos regulares caso o comprador não tenha renda reajustada na mesma proporção ou não realize aportes extras frequentes.
+  </p>
+
+  <h2>Como se proteger independente do indexador escolhido</h2>
+  <ol>
+    <li><strong>Compare sempre pelo CET:</strong> antes de fechar, peça a planilha do <a href="/guias/o-que-e-cet-financiamento">Custo Efetivo Total (CET)</a> simulada com os cenários históricos de cada índice.</li>
+    <li><strong>Priorize amortizações extras no prazo:</strong> reduzir o saldo devedor nos primeiros 5 anos corta drasticamente a base sobre a qual a TR ou o IPCA incidem.</li>
+    <li><strong>Use a portabilidade a seu favor:</strong> se você já tem um contrato em IPCA ou com taxa alta, avalie migrar para uma linha em TR + Taxa Fixa assim que encontrar condições melhores.</li>
+  </ol>
+</GuideLayout>

@@ -1,0 +1,112 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { GUIDES } from '@/data/guides';
+
+const quickGuides = [
+  {
+    href: '/tabela-sac-vs-price',
+    title: 'Guia Comparativo: Tabela SAC vs. Tabela Price',
+    description:
+      'Entenda as diferenças na primeira parcela, evolução do saldo devedor, aprovação de renda e custo total de juros.',
+  },
+  {
+    href: '/amortizar-prazo-ou-parcela',
+    title: 'Guia Estratégico: Amortizar no Prazo ou na Parcela?',
+    description:
+      'Veja a matemática comparada entre cortar parcelas do fim do contrato ou aliviar a prestação mensal (incluindo a estratégia híbrida).',
+  },
+  {
+    href: '/amortizar-com-fgts',
+    title: 'Guia Prático: Como Usar o FGTS para Amortizar',
+    description:
+      'Confira as regras de interstício de 24 meses, pré-requisitos do SFH e passo a passo para solicitar no aplicativo do banco.',
+  },
+];
+---
+
+<BaseLayout
+  title="Guias de Financiamento Imobiliário e Amortização | Amortiza Certo"
+  description="Central educativa com guias completos sobre amortização, CET, indexadores (TR, IPCA, Poupança), portabilidade, FGTS e custos de compra de imóvel."
+  canonicalPath="/guias"
+>
+  <div class="space-y-10">
+    <header class="space-y-3 max-w-3xl">
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        Guias de Financiamento Imobiliário e Amortização
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+        Conteúdo aprofundado e prático para você comparar taxas, entender indexadores, evitar custos ocultos e quitar seu imóvel pagando muito menos juros.
+      </p>
+    </header>
+
+    {/* Grid principal com os 5 guias de GUIDES */}
+    <section aria-label="Artigos e guias completos">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {
+          GUIDES.map((guide) => (
+            <article class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:border-emerald-300 hover:shadow transition-all flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">
+                    {guide.category}
+                  </span>
+                  <span class="text-slate-500 font-medium">
+                    {guide.readingMinutes} min de leitura
+                  </span>
+                </div>
+
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                  <a href={guide.href} class="hover:text-emerald-700 transition-colors">
+                    {guide.title}
+                  </a>
+                </h2>
+
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  {guide.description}
+                </p>
+              </div>
+
+              <div>
+                <a
+                  href={guide.href}
+                  class="inline-flex items-center text-sm font-semibold text-emerald-700 hover:text-emerald-800 transition-colors"
+                >
+                  Ler guia completo →
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    {/* Seção secundária: Guias Rápidos com Simulador Integrado */}
+    <section
+      aria-label="Guias Rápidos com Simulador Integrado"
+      class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5"
+    >
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 tracking-tight">
+          Guias Rápidos com Simulador Integrado
+        </h2>
+        <p class="mt-1 text-sm text-slate-600">
+          Explicações diretas acompanhadas do simulador de amortização pré-configurado para cada tema.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {
+          quickGuides.map((item) => (
+            <a
+              href={item.href}
+              class="block rounded-xl border border-slate-200 bg-slate-50/70 p-4 hover:bg-emerald-50/50 hover:border-emerald-200 transition-colors space-y-1.5"
+            >
+              <h3 class="text-sm font-bold text-slate-900">{item.title}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">{item.description}</p>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>

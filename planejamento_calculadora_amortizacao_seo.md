@@ -152,18 +152,18 @@ calculadora-amortizacao/
     - [x] Tarefa 6.2.2: Atualizar `src/components/common/Footer.astro` e `src/components/calculator/ResultsSummary.tsx` removendo promessas de "outra calculadora" para páginas idênticas
     - [x] Tarefa 6.2.3: Ajustar textos âncora internos em `index.astro`, `tabela-sac-vs-price.astro`, `amortizar-prazo-ou-parcela.astro` e `amortizar-com-fgts.astro` para chamá-los honestamente de guias educativos
     - [x] Critério de Aceite da Sprint 6 (`npx tsc --noEmit` + `npm run build` sem erros)
-- [ ] **SPRINT 7: Central Educativa (`/guias`) e 5 Artigos Aprofundados (1.200+ Palavras Cada)**
-  - [ ] História 7.1: Layout Editorial (`GuideLayout.astro`), Schema `Article` e Página Índice (`/guias`)
-    - [ ] Tarefa 7.1.1: Criar `src/data/guides.ts` (catálogo tipado de metadados dos guias)
-    - [ ] Tarefa 7.1.2: Criar `src/layouts/GuideLayout.astro` com Schema JSON-LD `Article`, breadcrumb, tempo de leitura, artigos relacionados e CTA para simuladores
-    - [ ] Tarefa 7.1.3: Criar página índice `src/pages/guias/index.astro` listando os guias educativos com cards responsivos
-  - [ ] História 7.2: Redação e Implementação dos 5 Guias Aprofundados de Financiamento Imobiliário
-    - [ ] Tarefa 7.2.1: Criar `src/pages/guias/amortizar-ou-investir.astro` (Amortizar ou investir no Tesouro Selic / CDB?)
-    - [ ] Tarefa 7.2.2: Criar `src/pages/guias/tr-ipca-ou-poupanca.astro` (TR, IPCA ou Poupança: qual indexador escolher?)
-    - [ ] Tarefa 7.2.3: Criar `src/pages/guias/o-que-e-cet-financiamento.astro` (O que é CET e como comparar propostas de bancos)
-    - [ ] Tarefa 7.2.4: Criar `src/pages/guias/portabilidade-financiamento-imobiliario.astro` (Portabilidade de Financiamento: quando vale a pena e passo a passo)
-    - [ ] Tarefa 7.2.5: Criar `src/pages/guias/custos-ocultos-compra-imovel.astro` (Seguros MIP e DFI, ITBI e Registro: custos ocultos do imóvel)
-    - [ ] Critério de Aceite da Sprint 7 (`npm run build` gerando `/guias` + 5 artigos no `sitemap-0.xml` com Schema `Article` e `FAQPage`)
+- [x] **SPRINT 7: Central Educativa (`/guias`) e 5 Artigos Aprofundados (1.200+ Palavras Cada)**
+  - [x] História 7.1: Layout Editorial (`GuideLayout.astro`), Schema `Article` e Página Índice (`/guias`)
+    - [x] Tarefa 7.1.1: Criar `src/data/guides.ts` (catálogo tipado de metadados dos guias)
+    - [x] Tarefa 7.1.2: Criar `src/layouts/GuideLayout.astro` com Schema JSON-LD `Article`, breadcrumb, tempo de leitura, artigos relacionados e CTA para simuladores
+    - [x] Tarefa 7.1.3: Criar página índice `src/pages/guias/index.astro` listando os guias educativos com cards responsivos
+  - [x] História 7.2: Redação e Implementação dos 5 Guias Aprofundados de Financiamento Imobiliário
+    - [x] Tarefa 7.2.1: Criar `src/pages/guias/amortizar-ou-investir.astro` (Amortizar ou investir no Tesouro Selic / CDB?)
+    - [x] Tarefa 7.2.2: Criar `src/pages/guias/tr-ipca-ou-poupanca.astro` (TR, IPCA ou Poupança: qual indexador escolher?)
+    - [x] Tarefa 7.2.3: Criar `src/pages/guias/o-que-e-cet-financiamento.astro` (O que é CET e como comparar propostas de bancos)
+    - [x] Tarefa 7.2.4: Criar `src/pages/guias/portabilidade-financiamento-imobiliario.astro` (Portabilidade de Financiamento: quando vale a pena e passo a passo)
+    - [x] Tarefa 7.2.5: Criar `src/pages/guias/custos-ocultos-compra-imovel.astro` (Seguros MIP e DFI, ITBI e Registro: custos ocultos do imóvel)
+    - [x] Critério de Aceite da Sprint 7 (`npm run build` gerando `/guias` + 5 artigos no `sitemap-0.xml` com Schema `Article` e `FAQPage`)
 - [ ] **SPRINT 8: Nova Ferramenta — Calculadora Alugar vs. Financiar (`/alugar-ou-financiar`)**
   - [ ] História 8.1: Motor Matemático Alugar vs. Financiar 100% Client-Side + TDD (Vitest)
     - [ ] Tarefa 8.1.1: Criar contrato imutável `src/lib/math/rentVsBuyTypes.ts`
@@ -687,17 +687,17 @@ calculadora-amortizacao/
 
 ---
 
-### - [ ] SPRINT 7: Central Educativa (`/guias`) e 5 Artigos Aprofundados (1.200+ Palavras Cada)
+### - [x] SPRINT 7: Central Educativa (`/guias`) e 5 Artigos Aprofundados (1.200+ Palavras Cada)
 
 * **Objetivo da Sprint:** Transformar o site em um portal de referência em educação financeira imobiliária com uma central `/guias` estruturada e 5 artigos inéditos, aprofundados, com tabelas comparativas HTML, exemplos numéricos reais, JSON-LD `Article` + `FAQPage` e interligação natural para os simuladores.
 * **Entregável Testável ao Final da Sprint:** 6 novas URLs estáticas (`/guias` + 5 artigos) compilando sem erros, presentes no `dist/sitemap-0.xml` e com conteúdo original substancial.
 
 ---
 
-#### - [ ] História 7.1: Catálogo de Guias, Layout Editorial (`GuideLayout.astro`) e Página Índice (`/guias`)
+#### - [x] História 7.1: Catálogo de Guias, Layout Editorial (`GuideLayout.astro`) e Página Índice (`/guias`)
 > **Como** leitor e mecanismo de busca, **quero** navegar por uma central de guias bem organizada com tempo de leitura, breadcrumbs e dados estruturados `Article` **para** encontrar respostas confiáveis sobre financiamento imobiliário.
 
-##### - [ ] Tarefa 7.1.1: Criar `src/data/guides.ts` (Catálogo Centralizado e Tipado)
+##### - [x] Tarefa 7.1.1: Criar `src/data/guides.ts` (Catálogo Centralizado e Tipado)
 * **Conteúdo Exato do Contrato em `src/data/guides.ts`:**
   ```typescript
   export interface GuideMeta {
@@ -711,14 +711,14 @@ calculadora-amortizacao/
   }
   ```
 * **Itens de Implementação da Tarefa 7.1.1:**
-  - [ ] Criar `src/data/guides.ts` exportando `GuideMeta` e o array `GUIDES: GuideMeta[]` contendo exatamente os 5 guias da História 7.2:
+  - [x] Criar `src/data/guides.ts` exportando `GuideMeta` e o array `GUIDES: GuideMeta[]` contendo exatamente os 5 guias da História 7.2:
     1. `amortizar-ou-investir`
     2. `tr-ipca-ou-poupanca`
     3. `o-que-e-cet-financiamento`
     4. `portabilidade-financiamento-imobiliario`
     5. `custos-ocultos-compra-imovel`
 
-##### - [ ] Tarefa 7.1.2: Criar `src/layouts/GuideLayout.astro`
+##### - [x] Tarefa 7.1.2: Criar `src/layouts/GuideLayout.astro`
 * **Props Interface:**
   ```typescript
   interface Props {
@@ -734,19 +734,19 @@ calculadora-amortizacao/
   }
   ```
 * **Itens de Implementação da Tarefa 7.1.2:**
-  - [ ] Envolver o conteúdo usando `BaseLayout` (`ogType="article"`, passando `title`, `description`, `canonicalPath`, `faqs`).
-  - [ ] Injetar `<script type="application/ld+json">` adicional do tipo `Article` (`headline`, `description`, `datePublished`, `dateModified`, `inLanguage: 'pt-BR'`, `author: { '@type': 'Organization', name: 'Amortiza Certo' }`, `publisher: { '@type': 'Organization', name: 'Amortiza Certo' }`).
-  - [ ] Renderizar breadcrumb acessível (`Início / Guias / {title}`), badge de categoria, tempo de leitura (`{readingMinutes} min de leitura`), corpo do artigo dentro de `<article class="prose prose-slate max-w-none bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 shadow-sm">`, bloco de CTA discreto apontando para o simulador (`/` ou `/alugar-ou-financiar`), `<FaqAccordion items={faqs} />` e seção **"Leia também"** listando automaticamente 3 outros guias de `GUIDES` (excluindo o atual).
+  - [x] Envolver o conteúdo usando `BaseLayout` (`ogType="article"`, passando `title`, `description`, `canonicalPath`, `faqs`).
+  - [x] Injetar `<script type="application/ld+json">` adicional do tipo `Article` (`headline`, `description`, `datePublished`, `dateModified`, `inLanguage: 'pt-BR'`, `author: { '@type': 'Organization', name: 'Amortiza Certo' }`, `publisher: { '@type': 'Organization', name: 'Amortiza Certo' }`).
+  - [x] Renderizar breadcrumb acessível (`Início / Guias / {title}`), badge de categoria, tempo de leitura (`{readingMinutes} min de leitura`), corpo do artigo dentro de `<article class="prose prose-slate max-w-none bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 shadow-sm">`, bloco de CTA discreto apontando para o simulador (`/` ou `/alugar-ou-financiar`), `<FaqAccordion items={faqs} />` e seção **"Leia também"** listando automaticamente 3 outros guias de `GUIDES` (excluindo o atual).
 
-##### - [ ] Tarefa 7.1.3: Criar página índice `src/pages/guias/index.astro`
+##### - [x] Tarefa 7.1.3: Criar página índice `src/pages/guias/index.astro`
 * **Itens de Implementação da Tarefa 7.1.3:**
-  - [ ] Configurar SEO (`title: 'Guias de Financiamento Imobiliário e Amortização | Amortiza Certo'`, `canonicalPath: '/guias'`).
-  - [ ] Renderizar grid responsivo (`grid-cols-1 md:grid-cols-2 gap-6`) exibindo cards para todos os 5 guias de `GUIDES` (categoria, tempo de leitura, título, resumo e link `"Ler guia completo →"`).
-  - [ ] Incluir seção secundária **"Guias Rápidos com Simulador Integrado"** listando links editoriais claros para `/tabela-sac-vs-price`, `/amortizar-prazo-ou-parcela` e `/amortizar-com-fgts`.
+  - [x] Configurar SEO (`title: 'Guias de Financiamento Imobiliário e Amortização | Amortiza Certo'`, `canonicalPath: '/guias'`).
+  - [x] Renderizar grid responsivo (`grid-cols-1 md:grid-cols-2 gap-6`) exibindo cards para todos os 5 guias de `GUIDES` (categoria, tempo de leitura, título, resumo e link `"Ler guia completo →"`).
+  - [x] Incluir seção secundária **"Guias Rápidos com Simulador Integrado"** listando links editoriais claros para `/tabela-sac-vs-price`, `/amortizar-prazo-ou-parcela` e `/amortizar-com-fgts`.
 
 ---
 
-#### - [ ] História 7.2: Redação e Implementação dos 5 Guias Aprofundados (1.200+ Palavras Cada)
+#### - [x] História 7.2: Redação e Implementação dos 5 Guias Aprofundados (1.200+ Palavras Cada)
 > **Como** comprador de imóvel ou mutuário, **quero** ler guias completos com cálculos reais, tabelas comparativas e respostas práticas **para** tomar decisões financeiras seguras sem depender apenas da palavra do gerente do banco.
 
 * **Diretrizes Obrigatórias de Qualidade para TODOS os 5 Guias (Anti-Alucinação / AdSense):**
@@ -755,57 +755,57 @@ calculadora-amortizacao/
   * Cada guia deve definir **4 a 5 perguntas e respostas** no array `faqs: FaqItem[]` passadas ao `GuideLayout`.
   * Nunca usar placeholders (`Lorem ipsum`, `TBD`, `em breve`).
 
-##### - [ ] Tarefa 7.2.1: Criar `src/pages/guias/amortizar-ou-investir.astro`
+##### - [x] Tarefa 7.2.1: Criar `src/pages/guias/amortizar-ou-investir.astro`
 * **Rota:** `/guias/amortizar-ou-investir`
 * **Tema:** *Amortizar o financiamento ou investir no Tesouro Selic / CDB?*
 * **Tópicos Obrigatórios:**
-  - [ ] A regra de ouro da comparação: **CET do financiamento vs. Rentabilidade Líquida** (descontando Imposto de Renda de 22,5% a 15% e taxa B3).
-  - [ ] Tabela HTML comparativa com taxas reais de mercado (Selic/CDI 100%, LCI/LCA isentas de IR vs. CET de financiamento de 9%, 10% e 11% a.a.).
-  - [ ] Exemplo numérico comparando aplicar R$ 50.000 em CDB 100% CDI vs. amortizar no prazo de um contrato SAC a 9,8% a.a. + TR.
-  - [ ] Fatores além da matemática: reserva de emergência (liquidez), risco de queda da Selic e tranquilidade psicológica.
-  - [ ] 5 FAQs integrados ao `GuideLayout` + CTA para `/`.
+  - [x] A regra de ouro da comparação: **CET do financiamento vs. Rentabilidade Líquida** (descontando Imposto de Renda de 22,5% a 15% e taxa B3).
+  - [x] Tabela HTML comparativa com taxas reais de mercado (Selic/CDI 100%, LCI/LCA isentas de IR vs. CET de financiamento de 9%, 10% e 11% a.a.).
+  - [x] Exemplo numérico comparando aplicar R$ 50.000 em CDB 100% CDI vs. amortizar no prazo de um contrato SAC a 9,8% a.a. + TR.
+  - [x] Fatores além da matemática: reserva de emergência (liquidez), risco de queda da Selic e tranquilidade psicológica.
+  - [x] 5 FAQs integrados ao `GuideLayout` + CTA para `/`.
 
-##### - [ ] Tarefa 7.2.2: Criar `src/pages/guias/tr-ipca-ou-poupanca.astro`
+##### - [x] Tarefa 7.2.2: Criar `src/pages/guias/tr-ipca-ou-poupanca.astro`
 * **Rota:** `/guias/tr-ipca-ou-poupanca`
 * **Tema:** *TR, IPCA ou Poupança: qual indexador escolher no financiamento imobiliário?*
 * **Tópicos Obrigatórios:**
-  - [ ] Explicação clara de como a correção monetária atualiza o **saldo devedor** antes do cálculo da parcela.
-  - [ ] Análise detalhada das 4 modalidades: **TR + Taxa Fixa**, **IPCA + Taxa Fixa**, **Poupança + Taxa Fixa** e **Taxa Fixa pura**.
-  - [ ] Tabela HTML comparativa (Previsibilidade, Risco de disparada da parcela, Comportamento com Selic alta/baixa, Perfil indicado).
-  - [ ] Simulação numérica de estresse: o que acontece com o saldo devedor de R$ 300.000 em um ano com IPCA a 8% vs. TR a 1,5%.
-  - [ ] 5 FAQs integrados ao `GuideLayout` + CTA para `/`.
+  - [x] Explicação clara de como a correção monetária atualiza o **saldo devedor** antes do cálculo da parcela.
+  - [x] Análise detalhada das 4 modalidades: **TR + Taxa Fixa**, **IPCA + Taxa Fixa**, **Poupança + Taxa Fixa** e **Taxa Fixa pura**.
+  - [x] Tabela HTML comparativa (Previsibilidade, Risco de disparada da parcela, Comportamento com Selic alta/baixa, Perfil indicado).
+  - [x] Simulação numérica de estresse: o que acontece com o saldo devedor de R$ 300.000 em um ano com IPCA a 8% vs. TR a 1,5%.
+  - [x] 5 FAQs integrados ao `GuideLayout` + CTA para `/`.
 
-##### - [ ] Tarefa 7.2.3: Criar `src/pages/guias/o-que-e-cet-financiamento.astro`
+##### - [x] Tarefa 7.2.3: Criar `src/pages/guias/o-que-e-cet-financiamento.astro`
 * **Rota:** `/guias/o-que-e-cet-financiamento`
 * **Tema:** *O que é CET (Custo Efetivo Total) e como comparar propostas de bancos*
 * **Tópicos Obrigatórios:**
-  - [ ] Diferença entre taxa nominal, taxa efetiva de juros e **CET (Custo Efetivo Total)** segundo as normas do Banco Central.
-  - [ ] Todos os componentes que entram no CET: juros, seguros obrigatórios (MIP e DFI), tarifa de avaliação do imóvel, taxa de administração mensal e eventuais encargos.
-  - [ ] Tabela HTML simulando 2 propostas bancárias reais (Banco A com juros de 9,2% e CET de 10,6% vs. Banco B com juros de 9,5% e CET de 10,1% — mostrando qual realmente sai mais barato).
-  - [ ] Checklist prático de 5 itens para exigir na planilha CET antes de assinar o contrato.
-  - [ ] 5 FAQs integrados ao `GuideLayout` + CTA para `/`.
+  - [x] Diferença entre taxa nominal, taxa efetiva de juros e **CET (Custo Efetivo Total)** segundo as normas do Banco Central.
+  - [x] Todos os componentes que entram no CET: juros, seguros obrigatórios (MIP e DFI), tarifa de avaliação do imóvel, taxa de administração mensal e eventuais encargos.
+  - [x] Tabela HTML simulando 2 propostas bancárias reais (Banco A com juros de 9,2% e CET de 10,6% vs. Banco B com juros de 9,5% e CET de 10,1% — mostrando qual realmente sai mais barato).
+  - [x] Checklist prático de 5 itens para exigir na planilha CET antes de assinar o contrato.
+  - [x] 5 FAQs integrados ao `GuideLayout` + CTA para `/`.
 
-##### - [ ] Tarefa 7.2.4: Criar `src/pages/guias/portabilidade-financiamento-imobiliario.astro`
+##### - [x] Tarefa 7.2.4: Criar `src/pages/guias/portabilidade-financiamento-imobiliario.astro`
 * **Rota:** `/guias/portabilidade-financiamento-imobiliario`
 * **Tema:** *Portabilidade de Financiamento Imobiliário: quando vale a pena e passo a passo*
 * **Tópicos Obrigatórios:**
-  - [ ] O que é a portabilidade de crédito (Resolução CMN/Banco Central), o que pode mudar (taxa de juros e seguros) e o que NÃO muda (valor do saldo devedor e prazo máximo restante).
-  - [ ] Custos envolvidos na migração: nova avaliação de engenharia e averbação no Cartório de Registro de Imóveis (cálculo do ponto de equilíbrio / *payback* em meses).
-  - [ ] Tabela HTML com exemplo numérico de economia ao reduzir o CET de 11,5% a.a. para 9,5% a.a. em um saldo de R$ 320.000.
-  - [ ] Passo a passo completo em 6 etapas (solicitar DED — Documento Descritivo de Crédito, cotar em outros bancos, contraproposta do banco atual e assinatura).
-  - [ ] 5 FAQs integrados ao `GuideLayout` + CTA para `/`.
+  - [x] O que é a portabilidade de crédito (Resolução CMN/Banco Central), o que pode mudar (taxa de juros e seguros) e o que NÃO muda (valor do saldo devedor e prazo máximo restante).
+  - [x] Custos envolvidos na migração: nova avaliação de engenharia e averbação no Cartório de Registro de Imóveis (cálculo do ponto de equilíbrio / *payback* em meses).
+  - [x] Tabela HTML com exemplo numérico de economia ao reduzir o CET de 11,5% a.a. para 9,5% a.a. em um saldo de R$ 320.000.
+  - [x] Passo a passo completo em 6 etapas (solicitar DED — Documento Descritivo de Crédito, cotar em outros bancos, contraproposta do banco atual e assinatura).
+  - [x] 5 FAQs integrados ao `GuideLayout` + CTA para `/`.
 
-##### - [ ] Tarefa 7.2.5: Criar `src/pages/guias/custos-ocultos-compra-imovel.astro`
+##### - [x] Tarefa 7.2.5: Criar `src/pages/guias/custos-ocultos-compra-imovel.astro`
 * **Rota:** `/guias/custos-ocultos-compra-imovel`
 * **Tema:** *Seguros MIP e DFI, ITBI e Registro: os custos ocultos da compra do imóvel*
 * **Tópicos Obrigatórios:**
-  - [ ] Por que reservar de **4% a 6% do valor do imóvel** além da entrada para documentação e taxas iniciais.
-  - [ ] Explicação detalhada de **ITBI** (Imposto de Transmissão de Bens Imóveis, alíquotas de 2% a 3% e desconto de 50% no 1º imóvel pelo SFH), **Escritura/Registro em Cartório** e **Tarifa de Avaliação Bancária**.
-  - [ ] Explicação prática dos seguros obrigatórios mensais: **MIP** (Morte e Invalidez Permanente — cresce com a idade) e **DFI** (Danos Físicos ao Imóvel) e o direito à escolha de seguradora alternativa.
-  - [ ] Tabela HTML de orçamento real para a compra de um imóvel de R$ 400.000 (Entrada 20% + ITBI + Registro + Avaliação + Mudança/Reforma básica).
-  - [ ] 5 FAQs integrados ao `GuideLayout` + CTA para `/alugar-ou-financiar`.
+  - [x] Por que reservar de **4% a 6% do valor do imóvel** além da entrada para documentação e taxas iniciais.
+  - [x] Explicação detalhada de **ITBI** (Imposto de Transmissão de Bens Imóveis, alíquotas de 2% a 3% e desconto de 50% no 1º imóvel pelo SFH), **Escritura/Registro em Cartório** e **Tarifa de Avaliação Bancária**.
+  - [x] Explicação prática dos seguros obrigatórios mensais: **MIP** (Morte e Invalidez Permanente — cresce com a idade) e **DFI** (Danos Físicos ao Imóvel) e o direito à escolha de seguradora alternativa.
+  - [x] Tabela HTML de orçamento real para a compra de um imóvel de R$ 400.000 (Entrada 20% + ITBI + Registro + Avaliação + Mudança/Reforma básica).
+  - [x] 5 FAQs integrados ao `GuideLayout` + CTA para `/alugar-ou-financiar`.
 
-* - [ ] **Critério de Aceite da Sprint 7:** Executar `$env:ASTRO_TELEMETRY_DISABLED='1'; npm run build` e verificar que `/guias/index.html` e todas as 5 páginas `/guias/*/index.html` foram geradas em `dist/` e listadas em `dist/sitemap-0.xml`.
+* - [x] **Critério de Aceite da Sprint 7:** Executar `$env:ASTRO_TELEMETRY_DISABLED='1'; npm run build` e verificar que `/guias/index.html` e todas as 5 páginas `/guias/*/index.html` foram geradas em `dist/` e listadas em `dist/sitemap-0.xml`.
 
 ---
 

@@ -1,0 +1,163 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FaqAccordion from '@/components/common/FaqAccordion.astro';
+import type { FaqItem } from '@/components/seo/JsonLdSchema.astro';
+import { GUIDES } from '@/data/guides';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  category: string;
+  readingMinutes: number;
+  publishedDate: string;
+  faqs: FaqItem[];
+  ctaHref?: string;
+  ctaLabel?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  category,
+  readingMinutes,
+  publishedDate,
+  faqs,
+  ctaHref = '/',
+  ctaLabel = 'Simular minha amortização agora',
+} = Astro.props;
+
+const siteBase = Astro.site ?? new URL('https://amortizacerto.com.br');
+const canonicalUrl = new URL(canonicalPath, siteBase).href;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: publishedDate,
+  dateModified: publishedDate,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalUrl,
+  },
+  inLanguage: 'pt-BR',
+  author: {
+    '@type': 'Organization',
+    name: 'Amortiza Certo',
+    url: siteBase.href,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Amortiza Certo',
+    url: siteBase.href,
+  },
+};
+
+const relatedGuides = GUIDES.filter((g) => g.href !== canonicalPath).slice(0, 3);
+---
+
+<BaseLayout
+  title={`${title} | Amortiza Certo`}
+  description={description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  faqs={faqs}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+
+  <div class="max-w-4xl mx-auto space-y-8">
+    {/* Breadcrumb acessível */}
+    <nav aria-label="Breadcrumb" class="text-xs sm:text-sm text-slate-500">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li>
+          <a href="/" class="hover:text-emerald-700 transition-colors">Início</a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a href="/guias" class="hover:text-emerald-700 transition-colors">Guias</a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="text-slate-800 font-medium truncate max-w-[260px] sm:max-w-md" aria-current="page">
+          {title}
+        </li>
+      </ol>
+    </nav>
+
+    {/* Cabeçalho do Artigo */}
+    <header class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2.5 text-xs">
+        <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">
+          {category}
+        </span>
+        <span class="text-slate-500 font-medium">
+          {readingMinutes} min de leitura
+        </span>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+        {title}
+      </h1>
+
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+        {description}
+      </p>
+    </header>
+
+    {/* Corpo do Artigo */}
+    <article class="prose prose-slate max-w-none bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 shadow-sm">
+      <slot />
+    </article>
+
+    {/* Bloco de CTA para o Simulador */}
+    <aside class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 print:hidden">
+      <div class="space-y-1">
+        <h2 class="text-lg font-bold text-slate-900">
+          Quer testar esses números no seu contrato?
+        </h2>
+        <p class="text-sm text-slate-600">
+          Use nossa calculadora gratuita 100% client-side e veja o impacto real no seu financiamento.
+        </p>
+      </div>
+      <a
+        href={ctaHref}
+        class="shrink-0 inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition-colors shadow-sm"
+      >
+        {ctaLabel} →
+      </a>
+    </aside>
+
+    {/* FAQ Estruturado */}
+    <FaqAccordion items={faqs} />
+
+    {/* Seção Leia Também */}
+    {
+      relatedGuides.length > 0 && (
+        <section aria-label="Leia também" class="pt-4 border-t border-slate-200 space-y-4 print:hidden">
+          <h2 class="text-xl font-bold text-slate-900 tracking-tight">
+            Leia também
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {relatedGuides.map((guide) => (
+              <a
+                href={guide.href}
+                class="group block bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:border-emerald-300 hover:shadow transition-all"
+              >
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
+                  {guide.category} · {guide.readingMinutes} min
+                </span>
+                <h3 class="mt-2 text-sm font-bold text-slate-900 group-hover:text-emerald-700 transition-colors leading-snug">
+                  {guide.title}
+                </h3>
+                <p class="mt-2 text-xs text-slate-600 line-clamp-3">
+                  {guide.description}
+                </p>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>

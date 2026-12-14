@@ -1,0 +1,216 @@
+---
+import GuideLayout from '@/layouts/GuideLayout.astro';
+import type { FaqItem } from '@/components/seo/JsonLdSchema.astro';
+import { GUIDES } from '@/data/guides';
+
+const guide = GUIDES.find((g) => g.slug === 'amortizar-ou-investir')!;
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Se a taxa Selic estiver em 11% ao ano e meu financiamento em 9,5% ao ano, é melhor investir?',
+    answer:
+      'Nem sempre. Você precisa comparar o Custo Efetivo Total (CET) do financiamento (que inclui juros, TR, seguros MIP/DFI e tarifas) contra a rentabilidade LÍQUIDA do investimento após descontar o Imposto de Renda (de 22,5% a 15%). Um CDB que paga 11% bruto rende 9,35% líquido após 2 anos (alíquota de 15%), podendo perder para um financiamento com CET de 10,2% ao ano.',
+  },
+  {
+    question: 'Devo usar toda a minha reserva de emergência para amortizar o imóvel?',
+    answer:
+      'Não. O dinheiro aplicado na amortização reduz o saldo devedor, mas perde liquidez imediata: se você perder o emprego ou tiver uma emergência médica no mês seguinte, o banco não devolve o valor amortizado. Mantenha sempre de 6 a 12 meses de despesas essenciais em aplicações de liquidez diária antes de fazer aportes extras.',
+  },
+  {
+    question: 'Amortizar no prazo gera retorno garantido equivalente a qual investimento?',
+    answer:
+      'Cada real usado para amortizar o saldo devedor economiza exatamente o Custo Efetivo Total (CET) proporcional daquela dívida até o fim do contrato, livre de Imposto de Renda e livre de risco de mercado. Na prática, equivale a aplicar o dinheiro em um título isento de IR com rentabilidade garantida igual ao CET do seu financiamento.',
+  },
+  {
+    question: 'Posso fazer uma estratégia mista: investir parte e amortizar parte?',
+    answer:
+      'Sim, essa é uma das abordagens mais equilibradas. Você pode deixar o dinheiro rendendo em um CDB ou Tesouro Selic enquanto a taxa básica estiver muito elevada ou enquanto acumula um montante maior, e utilizar esse capital (ou parte dele) para amortizar o financiamento caso a Selic caia abaixo do CET do seu contrato.',
+  },
+  {
+    question: 'No caso de uso do FGTS, vale mais a pena deixar no fundo ou amortizar?',
+    answer:
+      'Quase sempre vale mais a pena usar o FGTS para amortizar. A conta vinculada do FGTS rende 3% ao ano + TR (mais distribuição eventual de resultados), o que costuma ficar bem abaixo da taxa de juros de qualquer financiamento imobiliário. Além disso, o FGTS é um recurso restrito que você não pode sacar livremente para investir em CDB ou Tesouro.',
+  },
+];
+---
+
+<GuideLayout
+  title={guide.title}
+  description={guide.description}
+  canonicalPath={guide.href}
+  category={guide.category}
+  readingMinutes={guide.readingMinutes}
+  publishedDate={guide.publishedDate}
+  faqs={faqs}
+  ctaHref="/"
+  ctaLabel="Simular economia na minha amortização"
+>
+  <h2>A dúvida clássica de quem tem dinheiro sobrando</h2>
+  <p>
+    Recebeu o 13º salário, um bônus anual, a restituição do Imposto de Renda ou juntou uma quantia extra ao longo dos meses?
+    Quem possui um financiamento imobiliário ativo logo se depara com uma das decisões financeiras mais importantes do orçamento familiar:
+    <strong>usar esse dinheiro para amortizar a dívida do imóvel ou aplicá-lo em investimentos de renda fixa</strong>, como o Tesouro Selic, CDBs ou LCIs/LCAs?
+  </p>
+  <p>
+    Muita gente toma essa decisão apenas olhando para a taxa nominal da Selic no noticiário ou seguindo o conselho genérico de "nunca ter dívidas".
+    O problema é que ambos os extremos ignoram variáveis matemáticas essenciais — principalmente o <strong>Imposto de Renda sobre os rendimentos</strong>,
+    os <strong>seguros e taxas embutidos no financiamento</strong> e a <strong>necessidade de liquidez da família</strong>.
+  </p>
+
+  <h2>A regra de ouro: CET do financiamento vs. Rentabilidade Líquida</h2>
+  <p>
+    Para comparar os dois caminhos em pé de igualdade, você nunca deve comparar a taxa de juros "de vitrine" do contrato com a taxa bruta do investimento.
+    A comparação matematicamente correta exige colocar frente a frente:
+  </p>
+  <ul>
+    <li>
+      <strong>Lado A — Custo Efetivo Total (CET) do financiamento:</strong> além dos juros nominais (ex.: 9,5% a.a.), seu contrato inclui a atualização pela TR
+      (ou outro indexador), os seguros obrigatórios (MIP e DFI) e eventuais tarifas administrativas. Tudo isso compõe o custo real anual da dívida.
+    </li>
+    <li>
+      <strong>Lado B — Rentabilidade líquida do investimento:</strong> aplicações tradicionais como Tesouro Selic e CDBs sofrem incidência da tabela regressiva
+      de <strong>Imposto de Renda (IR)</strong> sobre o lucro, além de eventuais taxas de custódia (como os 0,20% ao ano da B3 no Tesouro Direto para valores acima da faixa de isenção).
+    </li>
+  </ul>
+  <p>
+    A tabela regressiva do Imposto de Renda na renda fixa funciona assim:
+  </p>
+  <ul>
+    <li>Até 180 dias: <strong>22,5%</strong> de IR sobre o rendimento;</li>
+    <li>De 181 a 360 dias: <strong>20,0%</strong> de IR sobre o rendimento;</li>
+    <li>De 361 a 720 dias: <strong>17,5%</strong> de IR sobre o rendimento;</li>
+    <li>Acima de 720 dias (2 anos): <strong>15,0%</strong> de IR sobre o rendimento.</li>
+  </ul>
+  <p>
+    Já ao <strong>amortizar o financiamento</strong>, o ganho obtido com a economia de juros futuros é <strong>100% isento de Imposto de Renda</strong> e garantido contratualmente.
+    Ou seja, se o CET do seu financiamento for de 10,20% ao ano, amortizar a dívida equivale exatamente a encontrar um investimento livre de risco que pague
+    <strong>10,20% ao ano líquidos de IR</strong> (o que exigiria um CDB pagando cerca de 12,0% ao ano brutos na alíquota mínima de 15%).
+  </p>
+
+  <h2>Tabela comparativa: Renda Fixa vs. CET do Financiamento</h2>
+  <p>
+    A tabela abaixo simula o rendimento líquido anual aproximado de diferentes aplicações conservadoras (considerando prazo acima de 2 anos, com alíquota mínima de 15% de IR)
+    frente a contratos imobiliários com CET de 9%, 10% e 11% ao ano:
+  </p>
+
+  <div class="overflow-x-auto not-prose my-6 rounded-xl border border-slate-200">
+    <table class="min-w-full divide-y divide-slate-200 text-sm text-left">
+      <thead class="bg-slate-50 text-slate-700 font-semibold">
+        <tr>
+          <th scope="col" class="px-4 py-3">Alternativa</th>
+          <th scope="col" class="px-4 py-3">Taxa Bruta / Custo</th>
+          <th scope="col" class="px-4 py-3">Imposto de Renda / Taxas</th>
+          <th scope="col" class="px-4 py-3">Taxa Líquida Equivalente</th>
+          <th scope="col" class="px-4 py-3">Vantagem vs. CET 10% a.a.</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100 text-slate-700">
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">CDB 100% CDI (CDI a 10,5% a.a.)</td>
+          <td class="px-4 py-3">10,50% a.a.</td>
+          <td class="px-4 py-3">15% de IR</td>
+          <td class="px-4 py-3 font-semibold">8,93% a.a.</td>
+          <td class="px-4 py-3 text-emerald-700 font-semibold">Amortizar vence (+1,07% a.a.)</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">Tesouro Selic (Selic a 11,5% a.a.)</td>
+          <td class="px-4 py-3">11,50% a.a.</td>
+          <td class="px-4 py-3">15% de IR + 0,20% B3</td>
+          <td class="px-4 py-3 font-semibold">9,58% a.a.</td>
+          <td class="px-4 py-3 text-emerald-700 font-semibold">Amortizar vence (+0,42% a.a.)</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">LCI / LCA 92% CDI (CDI a 11,5% a.a.)</td>
+          <td class="px-4 py-3">10,58% a.a.</td>
+          <td class="px-4 py-3">Isento de IR</td>
+          <td class="px-4 py-3 font-semibold">10,58% a.a.</td>
+          <td class="px-4 py-3 text-sky-700 font-semibold">Investir vence (+0,58% a.a.)</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">CDB 110% CDI (CDI a 12,0% a.a.)</td>
+          <td class="px-4 py-3">13,20% a.a.</td>
+          <td class="px-4 py-3">15% de IR</td>
+          <td class="px-4 py-3 font-semibold">11,22% a.a.</td>
+          <td class="px-4 py-3 text-sky-700 font-semibold">Investir vence (+1,22% a.a.)</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">Amortizar Contrato (CET 9% / 10% / 11%)</td>
+          <td class="px-4 py-3">9% a 11% a.a.</td>
+          <td class="px-4 py-3">Isento (economia direta)</td>
+          <td class="px-4 py-3 font-semibold text-emerald-700">9% a 11% a.a.</td>
+          <td class="px-4 py-3">Retorno garantido sem risco</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Observe um detalhe crucial na tabela: mesmo quando a taxa Selic está em 11,50% ao ano, o Tesouro Selic líquido de Imposto de Renda e taxa B3
+    entrega cerca de <strong>9,58% ao ano</strong> — perdendo para um financiamento com CET de 10% ou 11% ao ano.
+    Apenas quando o investidor consegue títulos isentos de IR com boa taxa (como LCI/LCA) ou quando a Selic supera com folga os 12% ao ano é que investir passa a vencer matematicamente.
+  </p>
+
+  <h2>Exemplo numérico prático: R$ 50.000 no CDB vs. Amortização</h2>
+  <p>
+    Imagine que você contratou um financiamento de <strong>R$ 300.000,00</strong> na Tabela SAC, em <strong>360 meses</strong>,
+    com taxa efetiva de <strong>9,80% ao ano + TR</strong> (vamos considerar um custo efetivo próximo de 10,5% ao ano somando TR e seguros).
+    No mês 12, você recebe <strong>R$ 50.000,00</strong> e precisa decidir o que fazer.
+  </p>
+
+  <h3>Cenário 1: Usar os R$ 50.000,00 para amortizar o prazo</h3>
+  <p>
+    Ao abater R$ 50.000,00 diretamente no saldo devedor escolhendo a opção de <strong>reduzir o prazo</strong>:
+  </p>
+  <ul>
+    <li>O saldo devedor cai instantaneamente em R$ 50.000,00 (de ~R$ 290.000 para ~R$ 240.000).</li>
+    <li>Cerca de <strong>60 parcelas finais (5 anos inteiros de contrato)</strong> são eliminadas de uma só vez.</li>
+    <li>Os juros que deixam de ser cobrados ao longo dos anos seguintes superam <strong>R$ 115.000,00</strong> — ou seja, os R$ 50.000,00 aplicados geram um alívio total superior a R$ 165.000,00 somando principal abatido e juros evitados.</li>
+  </ul>
+
+  <h3>Cenário 2: Aplicar os R$ 50.000,00 em um CDB a 100% do CDI</h3>
+  <p>
+    Suponha que você mantenha esses R$ 50.000,00 investidos em um CDB rendendo 100% do CDI e que a taxa Selic média nos próximos 10 a 15 anos fique em torno de
+    <strong>9,5% a 10,0% ao ano</strong> (equivalente a ~8,1% a 8,5% ao ano líquidos após o IR de 15%).
+  </p>
+  <p>
+    Nesse cenário, o seu dinheiro investido crescerá a uma velocidade menor do que os juros de ~10,5% ao ano que o banco continua cobrando sobre os mesmos R$ 50.000,00
+    que ficaram no saldo devedor. A diferença anual de ~2% pode parecer pequena em um único ano, mas em 15 ou 20 anos representa dezenas de milhares de reais perdidos em juros compostos contra você.
+  </p>
+  <p>
+    Por outro lado, se nos próximos 3 anos a Selic estiver temporariamente em 13% ou 14% ao ano, você pode deixar os R$ 50.000,00 rendendo em um CDB com liquidez diária ou LCI durante esse ciclo de juros altos e, assim que o Banco Central iniciar o ciclo de cortes na Selic, sacar o montante acumulado com rendimentos e fazer uma amortização ainda maior!
+  </p>
+
+  <h2>3 fatores decisivos além da matemática</h2>
+  <p>
+    Planilhas financeiras não capturam a realidade da vida cotidiana. Antes de transferir o dinheiro para o banco, avalie três critérios práticos:
+  </p>
+  <ol>
+    <li>
+      <strong>1. Reserva de emergência (Liquidez é proteção):</strong>
+      Amortizar o financiamento é uma via de mão única. Se você usar sua última reserva financeira para abater o saldo devedor e, dois meses depois,
+      precisar de dinheiro urgente para saúde, manutenção do carro ou desemprego, terá que recorrer a empréstimos pessoais ou cheque especial — que custam muito mais caro do que o financiamento imobiliário.
+      Só amortize com recursos que estejam <em>acima</em> da sua reserva de segurança (de 6 a 12 meses de custo de vida).
+    </li>
+    <li>
+      <strong>2. Risco de queda da taxa Selic:</strong>
+      Diferente do seu financiamento (que tem taxa fixa + TR contratada para os próximos 20 ou 30 anos), a rentabilidade do Tesouro Selic e dos CDBs pós-fixados muda a cada reunião do Copom.
+      Se hoje a Selic está alta e empata com o seu contrato, lembre-se de que ela pode cair no médio prazo — enquanto a dívida continuará cobrando a taxa contratada até você renegociar ou fazer uma{' '}
+      <a href="/guias/portabilidade-financiamento-imobiliario">portabilidade de financiamento</a>.
+    </li>
+    <li>
+      <strong>3. Tranquilidade psicológica e redução de risco familiar:</strong>
+      Quitar a casa própria anos antes do previsto reduz o peso das obrigações mensais fixas da família e elimina o risco de inadimplência futura caso a renda oscile.
+      Muitas famílias dormem mais tranquilas sabendo que o imóvel está quitado ou com prazo curto, mesmo quando a diferença matemática a favor de investir seria pequena.
+    </li>
+  </ol>
+
+  <h2>Resumo prático: quando escolher cada opção?</h2>
+  <ul>
+    <li><strong>Escolha amortizar</strong> se você já tem reserva de emergência montada, se o CET do seu financiamento é maior que o rendimento líquido da renda fixa conservadora, ou se está utilizando saldo do FGTS.</li>
+    <li><strong>Escolha investir</strong> se você ainda não completou sua reserva de emergência, se o seu financiamento tem taxa subsidiada muito baixa (como faixas do Minha Casa Minha Vida a 4%–7% a.a.) ou se consegue aplicações seguras rendendo acima do seu CET já descontando o Imposto de Renda.</li>
+  </ul>
+  <p>
+    Quer saber exatamente quanto é o custo real do seu contrato para fazer essa conta sem erro? Leia também nosso guia{' '}
+    <a href="/guias/o-que-e-cet-financiamento">O que é CET e como comparar propostas de bancos</a>.
+  </p>
+</GuideLayout>

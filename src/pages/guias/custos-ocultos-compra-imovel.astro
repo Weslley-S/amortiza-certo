@@ -1,0 +1,175 @@
+---
+import GuideLayout from '@/layouts/GuideLayout.astro';
+import type { FaqItem } from '@/components/seo/JsonLdSchema.astro';
+import { GUIDES } from '@/data/guides';
+
+const guide = GUIDES.find((g) => g.slug === 'custos-ocultos-compra-imovel')!;
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Quanto devo guardar além da entrada para documentação na compra do imóvel?',
+    answer:
+      'Como regra prática de planejamento, reserve entre 4% e 6% do valor de compra do imóvel além do valor da entrada. Essa reserva cobre o ITBI (Imposto de Transmissão de Bens Imóveis), o registro do contrato no Cartório de Registro de Imóveis, certidões e a tarifa de avaliação de engenharia do banco.',
+  },
+  {
+    question: 'Quem compra o primeiro imóvel financiado tem desconto no cartório e no ITBI?',
+    answer:
+      'Sim, no caso do Registro de Imóveis. A Lei Federal nº 6.015/1973 (Lei de Registros Públicos, Art. 290) garante redução de 50% nos emolumentos de registro para a aquisição do primeiro imóvel residencial financiado pelo Sistema Financeiro de Habitação (SFH). Já no ITBI, a regra varia por município: algumas prefeituras concedem isenção ou redução na parcela financiada pelo SFH, enquanto outras aplicam a alíquota integral.',
+  },
+  {
+    question: 'Posso usar o FGTS para pagar o ITBI e o registro em cartório?',
+    answer:
+      'Não diretamente. As regras do FGTS permitem utilizar o saldo da conta vinculada para compor a entrada, amortizar ou liquidar o saldo devedor e pagar parte das prestações, mas o fundo não pode ser sacado diretamente para pagar guias de ITBI ou taxas de cartório. Alguns bancos permitem incluir até 5% do valor do imóvel em despesas cartorárias dentro do próprio financiamento.',
+  },
+  {
+    question: 'Sou obrigado a contratar os seguros MIP e DFI com a seguradora do próprio banco?',
+    answer:
+      'Os seguros MIP (Morte e Invalidez Permanente) e DFI (Danos Físicos ao Imóvel) são obrigatórios por lei no SFH, mas você não é obrigado a aceitar a apólice oferecida pelo banco. A legislação garante o direito de apresentar uma apólice alternativa de outra seguradora autorizada pela SUSEP, desde que atenda às coberturas mínimas exigidas no contrato.',
+  },
+  {
+    question: 'O valor do seguro MIP aumenta todos os anos?',
+    answer:
+      'A alíquota percentual do MIP aumenta conforme o mutuário muda de faixa etária (por exemplo, ao completar 35, 40, 45, 50 anos etc.). Porém, como o seguro incide sobre o saldo devedor — que vai caindo mês a mês —, o valor em reais tende a cair se você estiver amortizando regularmente ou fazendo aportes extras.',
+  },
+];
+---
+
+<GuideLayout
+  title={guide.title}
+  description={guide.description}
+  canonicalPath={guide.href}
+  category={guide.category}
+  readingMinutes={guide.readingMinutes}
+  publishedDate={guide.publishedDate}
+  faqs={faqs}
+  ctaHref="/alugar-ou-financiar"
+  ctaLabel="Simular Alugar vs. Financiar"
+>
+  <h2>A armadilha de juntar apenas os 20% de entrada</h2>
+  <p>
+    Um dos erros mais comuns de quem planeja comprar o primeiro apartamento ou casa financiada é concentrar toda a economia apenas no valor da
+    <strong>entrada</strong> (normalmente 20% a 30% do preço do imóvel). Quando a negociação avança e o contrato é aprovado,
+    o comprador descobre que precisa desembolsar dezenas de milhares de reais extras à vista — antes mesmo de receber as chaves —
+    com impostos municipais, taxas cartorárias e tarifas bancárias.
+  </p>
+  <p>
+    Por isso, a recomendação padrão de planejadores financeiros é reservar entre <strong>4% e 6% do valor total do imóvel</strong> exclusivamente
+    para documentação, impostos e tarifas iniciais, além de uma margem adicional para mudança e adequações básicas.
+    Ignorar esses custos distorce inclusive a comparação entre <a href="/alugar-ou-financiar">alugar ou financiar um imóvel</a>,
+    já que o dinheiro gasto com ITBI e cartório é um custo irrecuperável (não vira patrimônio).
+  </p>
+
+  <h2>Os 3 grandes custos iniciais da compra do imóvel</h2>
+
+  <h3>1. ITBI (Imposto de Transmissão de Bens Imóveis)</h3>
+  <p>
+    O <strong>ITBI</strong> é um imposto municipal pago à prefeitura sempre que há transferência de propriedade de um imóvel entre pessoas vivas.
+    Sem o comprovante de quitação do ITBI, o Cartório de Registro de Imóveis não registra a compra na matrícula.
+  </p>
+  <ul>
+    <li><strong>Alíquota padrão:</strong> varia de acordo com o município, ficando geralmente entre <strong>2% e 3%</strong> sobre o valor venal ou valor da transação (em São Paulo, 3%; no Rio de Janeiro, 3%; em Belo Horizonte, 3%; em muitas cidades do interior, 2%).</li>
+    <li><strong>Regras especiais no SFH:</strong> alguns municípios aplicam alíquota reduzida (como 0,5% ou 1%) sobre a parcela financiada pelo SFH até determinado teto, enquanto outros cobram a alíquota cheia. Consulte o código tributário da sua cidade antes de fechar o orçamento.</li>
+  </ul>
+
+  <h3>2. Registro em Cartório e Escritura Pública</h3>
+  <p>
+    Muita gente confunde escritura com registro, mas são atos distintos:
+  </p>
+  <ul>
+    <li><strong>Quando a compra é à vista:</strong> é necessário lavrar a Escritura Pública em um Cartório de Notas e depois levá-la ao Cartório de Registro de Imóveis.</li>
+    <li><strong>Quando a compra é financiada pelo banco:</strong> o próprio contrato particular de financiamento emitido pelo banco tem <strong>força de escritura pública</strong> (por lei federal), dispensando o Cartório de Notas e economizando essa etapa.</li>
+    <li><strong>Registro de Imóveis e Desconto de 50%:</strong> você ainda precisará pagar os emolumentos de registro do contrato e da alienação fiduciária no Cartório de Registro de Imóveis. A boa notícia é que a <strong>Lei Federal nº 6.015/1973 (Art. 290)</strong> garante <strong>50% de desconto nos custos de registro</strong> para quem está comprando o primeiro imóvel residencial financiado pelo SFH — basta assinar a declaração de primeiro imóvel no ato do registro.</li>
+  </ul>
+
+  <h3>3. Tarifa de Avaliação Bancária e Análise Jurídica</h3>
+  <p>
+    Antes de liberar o crédito, o banco envia um engenheiro ou arquiteto credenciado para vistoriar o imóvel e confirmar que o valor de mercado
+    cobre a garantia da operação, além de checar as certidões negativas dos vendedores e do imóvel.
+    Essa tarifa varia de acordo com a instituição financeira e costuma ficar entre <strong>R$ 2.500,00 e R$ 3.800,00</strong>, sendo paga antes da assinatura do contrato.
+  </p>
+
+  <h2>Os custos mensais ocultos no boleto: Seguros MIP e DFI</h2>
+  <p>
+    Além dos custos iniciais na compra, todo financiamento habitacional no Brasil inclui no boleto mensal dois seguros obrigatórios por lei (além de eventuais tarifas de administração),
+    que impactam diretamente o <a href="/guias/o-que-e-cet-financiamento">CET (Custo Efetivo Total)</a>:
+  </p>
+  <ul>
+    <li>
+      <strong>Seguro MIP (Morte e Invalidez Permanente):</strong> garante a quitação total ou proporcional do saldo devedor caso um dos compradores faleça ou sofra invalidez permanente.
+      A alíquota do MIP <strong>cresce conforme a idade do comprador</strong> (quanto mais velho o mutuário, maior o percentual mensal aplicado sobre o saldo devedor).
+      Em contratos com mais de um comprador, o seguro é calculado proporcionalmente à composição de renda de cada um.
+    </li>
+    <li>
+      <strong>Seguro DFI (Danos Físicos ao Imóvel):</strong> protege a estrutura do imóvel contra incêndio, raio, explosão, vendaval, desmoronamento e alagamento.
+      Diferente do MIP, o DFI não depende da idade e incide sobre o <strong>valor de avaliação do imóvel</strong> (variando em torno de 0,015% a 0,035% ao mês).
+    </li>
+    <li>
+      <strong>Direito de escolher outra seguradora:</strong> segundo as normas do Conselho Nacional de Seguros Privados (CNSP) e do Banco Central, você não é obrigado a contratar o MIP e o DFI da seguradora ligada ao banco.
+      Caso encontre uma apólice externa mais barata com as mesmas coberturas obrigatórias, o banco deve aceitá-la.
+    </li>
+  </ul>
+
+  <h2>Orçamento real completo: compra de um imóvel de R$ 400.000</h2>
+  <p>
+    Veja abaixo uma projeção realista do capital necessário à vista para adquirir um apartamento de <strong>R$ 400.000,00</strong>
+    com <strong>20% de entrada</strong> (financiando R$ 320.000,00 no SFH como primeiro imóvel):
+  </p>
+
+  <div class="overflow-x-auto not-prose my-6 rounded-xl border border-slate-200">
+    <table class="min-w-full divide-y divide-slate-200 text-sm text-left">
+      <thead class="bg-slate-50 text-slate-700 font-semibold">
+        <tr>
+          <th scope="col" class="px-4 py-3">Item do Orçamento</th>
+          <th scope="col" class="px-4 py-3">Base de Cálculo Estimada</th>
+          <th scope="col" class="px-4 py-3">Valor Estimado (R$)</th>
+          <th scope="col" class="px-4 py-3">Observação Prática</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100 text-slate-700">
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">Entrada do Financiamento (20%)</td>
+          <td class="px-4 py-3">20% sobre R$ 400.000</td>
+          <td class="px-4 py-3 font-semibold">R$ 80.000,00</td>
+          <td class="px-4 py-3">Pode usar FGTS se cumprir regras do SFH</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">ITBI Municipal (ex.: 2,5% a 3%)</td>
+          <td class="px-4 py-3">Alíquota média municipal</td>
+          <td class="px-4 py-3">R$ 10.000,00 a R$ 12.000,00</td>
+          <td class="px-4 py-3">Pago à vista antes do registro na matrícula</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">Registro de Imóveis + Certidões</td>
+          <td class="px-4 py-3">Com desconto de 50% (1º imóvel SFH)</td>
+          <td class="px-4 py-3">R$ 3.500,00 a R$ 5.000,00</td>
+          <td class="px-4 py-3">Sem o desconto, pode dobrar de valor</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">Tarifa de Avaliação Bancária</td>
+          <td class="px-4 py-3">Taxa fixa de vistoria e análise</td>
+          <td class="px-4 py-3">R$ 3.100,00</td>
+          <td class="px-4 py-3">Cobrada pelo banco antes da assinatura</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-semibold text-slate-900">Mudança e Adequações Básicas</td>
+          <td class="px-4 py-3">Pintura, luminárias, box, frete</td>
+          <td class="px-4 py-3">R$ 8.000,00 a R$ 12.000,00</td>
+          <td class="px-4 py-3">Essencial para não entrar no rotativo do cartão</td>
+        </tr>
+        <tr class="bg-emerald-50/70">
+          <td class="px-4 py-3 font-bold text-slate-900">Total Necessário Além do Financiamento</td>
+          <td class="px-4 py-3 font-medium">Entrada + ~4,5% doc. + mudança</td>
+          <td class="px-4 py-3 font-bold text-emerald-800">R$ 104.600,00 a R$ 112.100,00</td>
+          <td class="px-4 py-3 font-medium text-emerald-900">~26% a 28% do valor do imóvel em caixa</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Como reduzir o impacto desses custos no planejamento</h2>
+  <ol>
+    <li><strong>Exija a declaração de primeiro imóvel no cartório:</strong> não deixe passar o desconto legal de 50% nos emolumentos do Cartório de Registro de Imóveis caso seja seu primeiro imóvel residencial no SFH.</li>
+    <li><strong>Compare se vale financiar 5% de despesas vs. pagar à vista:</strong> alguns bancos permitem embutir ITBI e registro no saldo financiado, mas lembre-se de que você pagará juros compostos por 30 anos sobre esses valores se não amortizar rápido.</li>
+    <li><strong>Mantenha reserva de emergência separada:</strong> após pagar entrada e documentação, garanta que ainda sobrou sua reserva de segurança antes de pensar em <a href="/guias/amortizar-ou-investir">amortizar ou investir</a>.</li>
+  </ol>
+</GuideLayout>
