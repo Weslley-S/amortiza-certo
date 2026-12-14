@@ -164,18 +164,18 @@ calculadora-amortizacao/
     - [x] Tarefa 7.2.4: Criar `src/pages/guias/portabilidade-financiamento-imobiliario.astro` (Portabilidade de Financiamento: quando vale a pena e passo a passo)
     - [x] Tarefa 7.2.5: Criar `src/pages/guias/custos-ocultos-compra-imovel.astro` (Seguros MIP e DFI, ITBI e Registro: custos ocultos do imóvel)
     - [x] Critério de Aceite da Sprint 7 (`npm run build` gerando `/guias` + 5 artigos no `sitemap-0.xml` com Schema `Article` e `FAQPage`)
-- [ ] **SPRINT 8: Nova Ferramenta — Calculadora Alugar vs. Financiar (`/alugar-ou-financiar`)**
-  - [ ] História 8.1: Motor Matemático Alugar vs. Financiar 100% Client-Side + TDD (Vitest)
-    - [ ] Tarefa 8.1.1: Criar contrato imutável `src/lib/math/rentVsBuyTypes.ts`
-    - [ ] Tarefa 8.1.2: Implementar algoritmo puro `src/lib/math/rentVsBuy.ts`
-    - [ ] Tarefa 8.1.3: Criar suíte de testes unitários `src/lib/math/__tests__/rentVsBuy.test.ts` (5 cenários obrigatórios)
-    - [ ] Critério de Aceite da História 8.1 (`npm run test` passando 100% em todas as suítes)
-  - [ ] História 8.2: Interface Interativa Preact + Gráfico SVG + Rota SEO `/alugar-ou-financiar`
-    - [ ] Tarefa 8.2.1: Implementar `src/components/rent-vs-buy/RentVsBuyForm.tsx` (reutilizando `NumericInput` com suporte a `,` e `.`)
-    - [ ] Tarefa 8.2.2: Implementar `src/components/rent-vs-buy/RentVsBuySummary.tsx` e `src/components/rent-vs-buy/RentVsBuyChart.tsx` (SVG puro zero-dependência)
-    - [ ] Tarefa 8.2.3: Implementar `src/components/rent-vs-buy/RentVsBuyContainer.tsx` e rota `src/pages/alugar-ou-financiar.astro` ("Tool + Guide" + 5 FAQs)
-  - [ ] História 8.3: Auditoria Final de Produção e Preparação para Reenvio ao Google AdSense
-    - [ ] Tarefa 8.3.1: Executar bateria completa (`npx tsc --noEmit`, `npm run test`, `npm run build`) e validar todas as 15 URLs em `dist/sitemap-0.xml`
+- [x] **SPRINT 8: Nova Ferramenta — Calculadora Alugar vs. Financiar (`/alugar-ou-financiar`)**
+  - [x] História 8.1: Motor Matemático Alugar vs. Financiar 100% Client-Side + TDD (Vitest)
+    - [x] Tarefa 8.1.1: Criar contrato imutável `src/lib/math/rentVsBuyTypes.ts`
+    - [x] Tarefa 8.1.2: Implementar algoritmo puro `src/lib/math/rentVsBuy.ts`
+    - [x] Tarefa 8.1.3: Criar suíte de testes unitários `src/lib/math/__tests__/rentVsBuy.test.ts` (5 cenários obrigatórios)
+    - [x] Critério de Aceite da História 8.1 (`npm run test` passando 100% em todas as suítes)
+  - [x] História 8.2: Interface Interativa Preact + Gráfico SVG + Rota SEO `/alugar-ou-financiar`
+    - [x] Tarefa 8.2.1: Implementar `src/components/rent-vs-buy/RentVsBuyForm.tsx` (reutilizando `NumericInput` com suporte a `,` e `.`)
+    - [x] Tarefa 8.2.2: Implementar `src/components/rent-vs-buy/RentVsBuySummary.tsx` e `src/components/rent-vs-buy/RentVsBuyChart.tsx` (SVG puro zero-dependência)
+    - [x] Tarefa 8.2.3: Implementar `src/components/rent-vs-buy/RentVsBuyContainer.tsx` e rota `src/pages/alugar-ou-financiar.astro` ("Tool + Guide" + 5 FAQs)
+  - [x] História 8.3: Auditoria Final de Produção e Preparação para Reenvio ao Google AdSense
+    - [x] Tarefa 8.3.1: Executar bateria completa (`npx tsc --noEmit`, `npm run test`, `npm run build`) e validar todas as 15 URLs em `dist/sitemap-0.xml`
 
 ---
 
@@ -809,17 +809,17 @@ calculadora-amortizacao/
 
 ---
 
-### - [ ] SPRINT 8: Nova Ferramenta — Calculadora Alugar vs. Financiar (`/alugar-ou-financiar`)
+### - [x] SPRINT 8: Nova Ferramenta — Calculadora Alugar vs. Financiar (`/alugar-ou-financiar`)
 
 * **Objetivo da Sprint:** Implementar uma segunda ferramenta interativa 100% Client-Side genuinamente distinta — o **Simulador Alugar vs. Financiar** — com motor matemático testado via Vitest, gráfico SVG comparativo de patrimônio líquido e página completa no modelo "Tool + Guide".
 * **Entregável Testável ao Final da Sprint:** Nova rota `/alugar-ou-financiar` funcionando em tempo real, 100% dos testes unitários passando (`npm run test`), build limpo (`npm run build`) e site com **15 páginas ricas** prontas para reenvio ao Google AdSense.
 
 ---
 
-#### - [ ] História 8.1: Motor Matemático Alugar vs. Financiar 100% Client-Side + TDD (Vitest)
+#### - [x] História 8.1: Motor Matemático Alugar vs. Financiar 100% Client-Side + TDD (Vitest)
 > **Como** comprador indeciso entre comprar um imóvel financiado ou morar de aluguel investindo a diferença, **quero** simular a evolução patrimonial dos dois cenários mês a mês **para** saber qual opção gera maior patrimônio líquido no horizonte desejado.
 
-##### - [ ] Tarefa 8.1.1: Criar contrato imutável `src/lib/math/rentVsBuyTypes.ts`
+##### - [x] Tarefa 8.1.1: Criar contrato imutável `src/lib/math/rentVsBuyTypes.ts`
 * **Conteúdo Exato de `src/lib/math/rentVsBuyTypes.ts`:**
   ```typescript
   import type { AmortizationSystem } from './types';
@@ -865,17 +865,17 @@ calculadora-amortizacao/
   }
   ```
 
-##### - [ ] Tarefa 8.1.2: Implementar algoritmo puro `src/lib/math/rentVsBuy.ts`
+##### - [x] Tarefa 8.1.2: Implementar algoritmo puro `src/lib/math/rentVsBuy.ts`
 * **Regras Matemáticas Determinísticas (`simulateRentVsBuy(input: RentVsBuyInput): RentVsBuyResult`):**
-  - [ ] Calcular `downPaymentAmount = roundCurrency(input.propertyValue * (input.downPaymentPercent / 100))`, `purchaseCostsAmount = roundCurrency(input.propertyValue * (input.purchaseCostsPercent / 100))`, `loanAmount = roundCurrency(Math.max(0, input.propertyValue - downPaymentAmount))` e `horizonMonths = Math.max(12, Math.round(input.horizonYears) * 12)`.
-  - [ ] Reutilizar `simulateSchedule(...)` de `src/lib/math/simulator.ts` (sem aportes extras) para obter a tabela mensal exata do financiamento (`loanSchedule`) para `loanAmount`, `annualInterestRate`, `loanTermMonths` e `system`.
-  - [ ] Converter taxas anuais em taxas mensais equivalentes via `annualToMonthlyRate`: `monthlyAppreciation`, `monthlyInvestmentRate`.
-  - [ ] Inicializar:
+  - [x] Calcular `downPaymentAmount = roundCurrency(input.propertyValue * (input.downPaymentPercent / 100))`, `purchaseCostsAmount = roundCurrency(input.propertyValue * (input.purchaseCostsPercent / 100))`, `loanAmount = roundCurrency(Math.max(0, input.propertyValue - downPaymentAmount))` e `horizonMonths = Math.max(12, Math.round(input.horizonYears) * 12)`.
+  - [x] Reutilizar `simulateSchedule(...)` de `src/lib/math/simulator.ts` (sem aportes extras) para obter a tabela mensal exata do financiamento (`loanSchedule`) para `loanAmount`, `annualInterestRate`, `loanTermMonths` e `system`.
+  - [x] Converter taxas anuais em taxas mensais equivalentes via `annualToMonthlyRate`: `monthlyAppreciation`, `monthlyInvestmentRate`.
+  - [x] Inicializar:
     * `currentPropertyValue = input.propertyValue`
     * `currentRent = input.monthlyRent`
     * `rentPortfolio = roundCurrency(downPaymentAmount + purchaseCostsAmount)` (quem aluga investe desde o dia 1 o dinheiro da entrada + custos de ITBI/registro que não gastou!)
     * `buySidePortfolio = 0` (se em algum mês a parcela ficar menor que o aluguel, ou após quitar o imóvel, quem comprou investe essa sobra mensal!)
-  - [ ] Executar loop de `month = 1` até `horizonMonths`:
+  - [x] Executar loop de `month = 1` até `horizonMonths`:
     * A cada início de novo ano (`month > 1 && (month - 1) % 12 === 0`), reajustar `currentRent = roundCurrency(currentRent * (1 + input.annualRentAdjustment / 100))`.
     * Atualizar valor do imóvel: `currentPropertyValue = roundCurrency(currentPropertyValue * (1 + monthlyAppreciation))`.
     * Render ambas as carteiras de investimento:
@@ -890,52 +890,52 @@ calculadora-amortizacao/
       * `rentNetWorth = rentPortfolio`
     * Registrar `breakEvenMonth` na primeira vez em que `buyNetWorth >= rentNetWorth`.
     * Adicionar linha ao `schedule`.
-  - [ ] Determinar `winner` (`'BUY'` se `finalBuyNetWorth > finalRentNetWorth + 1`, `'RENT'` se `finalRentNetWorth > finalBuyNetWorth + 1`, senão `'TIE'`) e retornar `RentVsBuyResult`.
+  - [x] Determinar `winner` (`'BUY'` se `finalBuyNetWorth > finalRentNetWorth + 1`, `'RENT'` se `finalRentNetWorth > finalBuyNetWorth + 1`, senão `'TIE'`) e retornar `RentVsBuyResult`.
 
-##### - [ ] Tarefa 8.1.3: Criar suíte de testes unitários `src/lib/math/__tests__/rentVsBuy.test.ts`
+##### - [x] Tarefa 8.1.3: Criar suíte de testes unitários `src/lib/math/__tests__/rentVsBuy.test.ts`
 * **Cenários de Teste Obrigatórios (Marcar após passar no Vitest):**
-  - [ ] **Teste 1 (Entrada + Custos investidos no cenário Alugar):** Verificar que no mês 1 `rentNetWorth` já parte da entrada + ITBI/registro rendendo juros.
-  - [ ] **Teste 2 (Aluguel barato + Rendimento alto favorece Alugar):** Imóvel de R$ 500.000, aluguel R$ 1.500, juros 11% a.a., investimento 12% a.a., valorização 3% a.a. em 10 anos -> `winner === 'RENT'`.
-  - [ ] **Teste 3 (Aluguel caro + Valorização alta favorece Comprar):** Imóvel de R$ 350.000, aluguel R$ 3.500, juros 8% a.a., investimento 7% a.a., valorização 7% a.a. em 20 anos -> `winner === 'BUY'` e `breakEvenMonth !== null`.
-  - [ ] **Teste 4 (Reajuste anual do aluguel):** Verificar que no mês 13 `rentPaid` sofreu exatamente o reajuste `annualRentAdjustment`.
-  - [ ] **Teste 5 (Após quitação do financiamento):** Quando `horizonYears * 12 > loanTermMonths`, verificar que `buyInstallment === 0` e `remainingLoanBalance === 0` nos meses após a quitação.
+  - [x] **Teste 1 (Entrada + Custos investidos no cenário Alugar):** Verificar que no mês 1 `rentNetWorth` já parte da entrada + ITBI/registro rendendo juros.
+  - [x] **Teste 2 (Aluguel barato + Rendimento alto favorece Alugar):** Imóvel de R$ 500.000, aluguel R$ 1.500, juros 11% a.a., investimento 12% a.a., valorização 3% a.a. em 10 anos -> `winner === 'RENT'`.
+  - [x] **Teste 3 (Aluguel caro + Valorização alta favorece Comprar):** Imóvel de R$ 350.000, aluguel R$ 3.500, juros 8% a.a., investimento 7% a.a., valorização 7% a.a. em 20 anos -> `winner === 'BUY'` e `breakEvenMonth !== null`.
+  - [x] **Teste 4 (Reajuste anual do aluguel):** Verificar que no mês 13 `rentPaid` sofreu exatamente o reajuste `annualRentAdjustment`.
+  - [x] **Teste 5 (Após quitação do financiamento):** Quando `horizonYears * 12 > loanTermMonths`, verificar que `buyInstallment === 0` e `remainingLoanBalance === 0` nos meses após a quitação.
 
-* - [ ] **Critério de Aceite da História 8.1:** Executar `npm run test` e obter 100% de aprovação nas 2 suítes (`simulator.test.ts` + `rentVsBuy.test.ts`).
+* - [x] **Critério de Aceite da História 8.1:** Executar `npm run test` e obter 100% de aprovação nas 2 suítes (`simulator.test.ts` + `rentVsBuy.test.ts`).
 
 ---
 
-#### - [ ] História 8.2: Interface Interativa Preact + Gráfico SVG + Rota SEO `/alugar-ou-financiar`
+#### - [x] História 8.2: Interface Interativa Preact + Gráfico SVG + Rota SEO `/alugar-ou-financiar`
 > **Como** usuário, **quero** simular visualmente Alugar vs. Financiar com campos decimais fáceis de digitar, ver qual opção vence e acompanhar o gráfico de patrimônio líquido ao longo dos anos **para** tomar uma decisão embasada.
 
-##### - [ ] Tarefa 8.2.1: Extrair/reutilizar `NumericInput` e implementar `src/components/rent-vs-buy/RentVsBuyForm.tsx`
+##### - [x] Tarefa 8.2.1: Extrair/reutilizar `NumericInput` e implementar `src/components/rent-vs-buy/RentVsBuyForm.tsx`
 * **Diretriz Anti-Alucinação:** Extrair o componente `NumericInput` de `InputForm.tsx` para `src/components/common/NumericInput.tsx` e reutilizá-lo em ambos os formulários (`InputForm.tsx` e `RentVsBuyForm.tsx`), garantindo suporte perfeito a `,` e `.` em todos os campos decimais sem duplicar código.
 * **Itens de Implementação da Tarefa 8.2.1:**
-  - [ ] Criar `src/components/common/NumericInput.tsx` e atualizar `InputForm.tsx` para importá-lo.
-  - [ ] Criar `src/components/rent-vs-buy/RentVsBuyForm.tsx` com 2 blocos claros: **Dados da Compra/Financiamento** (`Valor do Imóvel`, `Entrada %`, `Custos de Compra ITBI/Registro %`, `Taxa de Juros % a.a.`, `Prazo em Meses`, `Sistema SAC/Price`, `Valorização Anual %`) e **Dados do Aluguel e Investimentos** (`Aluguel Mensal Inicial R$`, `Reajuste Anual do Aluguel %`, `Rendimento Líquido Anual %`, `Horizonte de Comparação em Anos`).
+  - [x] Criar `src/components/common/NumericInput.tsx` e atualizar `InputForm.tsx` para importá-lo.
+  - [x] Criar `src/components/rent-vs-buy/RentVsBuyForm.tsx` com 2 blocos claros: **Dados da Compra/Financiamento** (`Valor do Imóvel`, `Entrada %`, `Custos de Compra ITBI/Registro %`, `Taxa de Juros % a.a.`, `Prazo em Meses`, `Sistema SAC/Price`, `Valorização Anual %`) e **Dados do Aluguel e Investimentos** (`Aluguel Mensal Inicial R$`, `Reajuste Anual do Aluguel %`, `Rendimento Líquido Anual %`, `Horizonte de Comparação em Anos`).
 
-##### - [ ] Tarefa 8.2.2: Implementar `src/components/rent-vs-buy/RentVsBuySummary.tsx` e `src/components/rent-vs-buy/RentVsBuyChart.tsx`
+##### - [x] Tarefa 8.2.2: Implementar `src/components/rent-vs-buy/RentVsBuySummary.tsx` e `src/components/rent-vs-buy/RentVsBuyChart.tsx`
 * **Itens de Implementação da Tarefa 8.2.2:**
-  - [ ] Criar `RentVsBuySummary.tsx`: Banner de veredito destacando qual opção venceu (`Comprar Financiado` vs. `Alugar e Investir`) e a diferença patrimonial (`formatBRL(result.netWorthDifference)`), além de 4 cards (Patrimônio Comprando, Patrimônio Alugando, Ponto de Equilíbrio / Break-even e Total Pago em Aluguel vs. Financiamento).
-  - [ ] Criar `RentVsBuyChart.tsx`: Gráfico SVG puro zero-dependência (`viewBox="0 0 700 280"`) comparando a curva de evolução de `buyNetWorth` (verde esmeralda) vs. `rentNetWorth` (azul sky) do mês 1 ao `horizonMonths`.
+  - [x] Criar `RentVsBuySummary.tsx`: Banner de veredito destacando qual opção venceu (`Comprar Financiado` vs. `Alugar e Investir`) e a diferença patrimonial (`formatBRL(result.netWorthDifference)`), além de 4 cards (Patrimônio Comprando, Patrimônio Alugando, Ponto de Equilíbrio / Break-even e Total Pago em Aluguel vs. Financiamento).
+  - [x] Criar `RentVsBuyChart.tsx`: Gráfico SVG puro zero-dependência (`viewBox="0 0 700 280"`) comparando a curva de evolução de `buyNetWorth` (verde esmeralda) vs. `rentNetWorth` (azul sky) do mês 1 ao `horizonMonths`.
 
-##### - [ ] Tarefa 8.2.3: Implementar `src/components/rent-vs-buy/RentVsBuyContainer.tsx` e rota `src/pages/alugar-ou-financiar.astro`
+##### - [x] Tarefa 8.2.3: Implementar `src/components/rent-vs-buy/RentVsBuyContainer.tsx` e rota `src/pages/alugar-ou-financiar.astro`
 * **Itens de Implementação da Tarefa 8.2.3:**
-  - [ ] Criar `RentVsBuyContainer.tsx` gerenciando o estado inicial (`propertyValue: 400000`, `downPaymentPercent: 20`, `purchaseCostsPercent: 4`, `annualInterestRate: 9.8`, `loanTermMonths: 360`, `system: 'SAC'`, `monthlyRent: 2000`, `annualRentAdjustment: 5`, `annualPropertyAppreciation: 5`, `annualInvestmentReturn: 9.5`, `horizonYears: 15`) e integrando Form, Summary e Chart.
-  - [ ] Criar `src/pages/alugar-ou-financiar.astro` com SEO dedicado (`title: 'Calculadora Alugar ou Financiar Imóvel: Qual Compensa Mais? (2026)'`, `canonicalPath: '/alugar-ou-financiar'`), `<RentVsBuyContainer client:load />`, artigo educativo completo (1.200+ palavras explicando custo de oportunidade, regra do 0,5% do aluguel, impacto do ITBI e valorização imobiliária + links para os guias de `/guias`) e 5 FAQs integrados ao JSON-LD.
+  - [x] Criar `RentVsBuyContainer.tsx` gerenciando o estado inicial (`propertyValue: 400000`, `downPaymentPercent: 20`, `purchaseCostsPercent: 4`, `annualInterestRate: 9.8`, `loanTermMonths: 360`, `system: 'SAC'`, `monthlyRent: 2000`, `annualRentAdjustment: 5`, `annualPropertyAppreciation: 5`, `annualInvestmentReturn: 9.5`, `horizonYears: 15`) e integrando Form, Summary e Chart.
+  - [x] Criar `src/pages/alugar-ou-financiar.astro` com SEO dedicado (`title: 'Calculadora Alugar ou Financiar Imóvel: Qual Compensa Mais? (2026)'`, `canonicalPath: '/alugar-ou-financiar'`), `<RentVsBuyContainer client:load />`, artigo educativo completo (1.200+ palavras explicando custo de oportunidade, regra do 0,5% do aluguel, impacto do ITBI e valorização imobiliária + links para os guias de `/guias`) e 5 FAQs integrados ao JSON-LD.
 
 ---
 
-#### - [ ] História 8.3: Auditoria Final de Produção e Preparação para Reenvio ao Google AdSense
+#### - [x] História 8.3: Auditoria Final de Produção e Preparação para Reenvio ao Google AdSense
 > **Como** responsável pelo lançamento, **quero** validar todos os testes, tipos e as 15 URLs geradas no build **para** publicar na Cloudflare e reenviar o site ao Google AdSense com confiança.
 
-##### - [ ] Tarefa 8.3.1: Executar Bateria Completa de Validação e Deploy
+##### - [x] Tarefa 8.3.1: Executar Bateria Completa de Validação e Deploy
 * **Checklist Obrigatório:**
-  - [ ] `npx tsc --noEmit` concluído com código de saída `0`.
-  - [ ] `npm run test` concluído com 100% de aprovação (`simulator.test.ts` + `rentVsBuy.test.ts`).
-  - [ ] `$env:ASTRO_TELEMETRY_DISABLED='1'; npm run build` concluído com `15 page(s) built`.
-  - [ ] Verificar em `dist/sitemap-0.xml` a presença de todas as 15 URLs (4 páginas de amortização + `/alugar-ou-financiar` + `/guias` + 5 guias + 4 institucionais).
-  - [ ] Verificar que nenhum HTML em `dist/` contém caixas vazias `"Espaço reservado"`.
-  - [ ] Realizar `git commit` e `git push origin main` para deploy automático no Cloudflare Pages.
+  - [x] `npx tsc --noEmit` concluído com código de saída `0`.
+  - [x] `npm run test` concluído com 100% de aprovação (`simulator.test.ts` + `rentVsBuy.test.ts`).
+  - [x] `$env:ASTRO_TELEMETRY_DISABLED='1'; npm run build` concluído com `15 page(s) built`.
+  - [x] Verificar em `dist/sitemap-0.xml` a presença de todas as 15 URLs (4 páginas de amortização + `/alugar-ou-financiar` + `/guias` + 5 guias + 4 institucionais).
+  - [x] Verificar que nenhum HTML em `dist/` contém caixas vazias `"Espaço reservado"`.
+  - [x] Realizar `git commit` e `git push origin main` para deploy automático no Cloudflare Pages.
 
 ---
 

@@ -1,0 +1,165 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import RentVsBuyContainer from '@/components/rent-vs-buy/RentVsBuyContainer';
+import AdSlot from '@/components/ads/AdSlot.astro';
+import FaqAccordion from '@/components/common/FaqAccordion.astro';
+import type { FaqItem } from '@/components/seo/JsonLdSchema.astro';
+
+const rentVsBuyFaqs: FaqItem[] = [
+  {
+    question: 'O que é a regra dos 0,5% para decidir entre alugar ou financiar?',
+    answer:
+      'A regra prática dos 0,5% compara o valor do aluguel mensal com o preço de venda do imóvel. Se o aluguel custar menos de 0,5% do valor do imóvel (por exemplo, até R$ 2.000 para um apartamento de R$ 400.000), alugar e investir a diferença costuma vencer financeiramente enquanto os juros do financiamento estiverem elevados.',
+  },
+  {
+    question: 'Por que o ITBI e o registro em cartório pesam tanto na conta de comprar?',
+    answer:
+      'Porque os custos de compra (que ficam entre 4% e 6% do valor do imóvel) são dinheiro gasto à vista que não vira patrimônio nem gera renda. No cenário de aluguel, esse mesmo valor permanece investido desde o primeiro dia rendendo juros compostos a favor do inquilino.',
+  },
+  {
+    question: 'A valorização do imóvel sempre acompanha a inflação?',
+    answer:
+      'Historicamente no Brasil, imóveis residenciais bem localizados tendem a acompanhar ou superar levemente a inflação no longo prazo (em torno de 4% a 6% ao ano na média), mas existem ciclos de estagnação e períodos de alta forte dependendo do bairro, da oferta de crédito e do momento econômico.',
+  },
+  {
+    question: 'Se o aluguel for mais barato que a parcela do banco, o que preciso fazer para o aluguel vencer?',
+    answer:
+      'A matemática do aluguel só vence na prática se você tiver disciplina para realmente investir o dinheiro da entrada, dos custos de cartório e toda a economia mensal entre a prestação do financiamento e o aluguel. Se essa diferença for gasta no dia a dia em consumo, comprar o imóvel funciona como uma poupança forçada que gera mais patrimônio.',
+  },
+  {
+    question: 'E se eu pretende morar no imóvel por menos de 5 anos?',
+    answer:
+      'Em horizontes curtos (abaixo de 5 a 7 anos), alugar quase sempre é a escolha financeiramente mais vantajosa. Isso porque os custos iniciais de ITBI, registro, avaliação bancária e eventual comissão de corretagem na venda futura não têm tempo suficiente para serem diluídos pela valorização do imóvel.',
+  },
+];
+---
+
+<BaseLayout
+  title="Calculadora Alugar ou Financiar Imóvel: Qual Compensa Mais? (2026)"
+  description="Simule gratuitamente se vale mais a pena alugar e investir ou comprar imóvel financiado. Compare patrimônio líquido, entrada, ITBI, valorização e ponto de equilíbrio."
+  canonicalPath="/alugar-ou-financiar"
+  faqs={rentVsBuyFaqs}
+>
+  <section class="mb-6">
+    <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+      Calculadora Alugar ou Financiar Imóvel
+    </h1>
+    <p class="mt-2 text-slate-600 text-base sm:text-lg max-w-3xl">
+      Compare a evolução real do seu patrimônio líquido mês a mês entre <strong>comprar financiado</strong> (SAC ou Price)
+      e <strong>morar de aluguel investindo a entrada e a diferença mensal</strong>.
+    </p>
+  </section>
+
+  <RentVsBuyContainer client:load />
+
+  <AdSlot slotId="mid-content-rent-vs-buy" format="in-article" />
+
+  <article class="prose prose-slate max-w-none bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 shadow-sm my-8">
+    <h2>A verdadeira matemática entre alugar e financiar</h2>
+    <p>
+      Uma das frases mais repetidas no mercado imobiliário brasileiro é a de que <em>"pagar aluguel é jogar dinheiro fora"</em>.
+      Por outro lado, muitos influenciadores financeiros defendem que <em>"financiar é pagar dois ou três imóveis para o banco"</em>.
+      Na prática, nenhuma dessas duas afirmações absolutas está sempre certa: <strong>tudo depende das taxas envolvidas, do preço do aluguel e do horizonte de tempo</strong>.
+    </p>
+    <p>
+      Para fazer uma comparação honesta e tecnicamente correta, não basta comparar o valor do aluguel com o valor da parcela do banco.
+      O cálculo precisa considerar o <strong>custo de oportunidade do capital</strong> e o patrimônio líquido acumulado nas duas trajetórias:
+    </p>
+    <ul>
+      <li>
+        <strong>No cenário Comprar Financiado:</strong> você desembolsa à vista a <strong>entrada</strong> (ex.: 20%) e os
+        <a href="/guias/custos-ocultos-compra-imovel">custos iniciais de ITBI e registro em cartório</a> (cerca de 4% a 6%).
+        Em troca, o imóvel se valoriza ao longo dos anos, a dívida cai com as parcelas e, caso em algum momento o aluguel equivalente fique mais caro que a parcela (ou após quitar o contrato), você passa a investir a sobra mensal.
+      </li>
+      <li>
+        <strong>No cenário Alugar e Investir:</strong> você não gasta a entrada nem o ITBI/registro — todo esse capital começa rendendo juros compostos desde o mês 1.
+        Além disso, nos meses em que a parcela do financiamento for maior do que o aluguel reajustado anualmente, você aplica essa diferença mensal na sua carteira de investimentos.
+      </li>
+    </ul>
+
+    <h2>A regra prática dos 0,5% do aluguel</h2>
+    <p>
+      Antes mesmo de abrir uma planilha, existe um indicador rápido muito usado no mercado para medir se o aluguel está barato ou caro em relação ao preço de venda de um imóvel semelhante:
+    </p>
+    <pre><code>Taxa do Aluguel (%) = (Aluguel Mensal ÷ Valor de Venda do Imóvel) × 100</code></pre>
+    <ul>
+      <li>
+        <strong>Aluguel abaixo de 0,45% a 0,50% ao mês:</strong> o aluguel está relativamente barato (por exemplo, R$ 1.800 a R$ 2.000 para um imóvel de R$ 400.000). Quando os juros do financiamento estão próximos de 9,5% a 11% ao ano e a renda fixa rende bem, alugar e investir a diferença tende a gerar um patrimônio maior no médio prazo.
+      </li>
+      <li>
+        <strong>Aluguel acima de 0,60% ao mês:</strong> o aluguel está caro em relação ao valor do imóvel (por exemplo, R$ 2.500 ou mais em um imóvel de R$ 400.000). Nesse cenário, o reajuste anual do aluguel rapidamente encosta e ultrapassa a parcela do financiamento na Tabela SAC, fazendo a compra financiada vencer com folga.
+      </li>
+    </ul>
+
+    <h2>Tabela comparativa dos fatores que decidem o vencedor</h2>
+    <div class="overflow-x-auto not-prose my-6 rounded-xl border border-slate-200">
+      <table class="min-w-full divide-y divide-slate-200 text-sm text-left">
+        <thead class="bg-slate-50 text-slate-700 font-semibold">
+          <tr>
+            <th scope="col" class="px-4 py-3">Variável Analisada</th>
+            <th scope="col" class="px-4 py-3">Favorece Comprar Financiado</th>
+            <th scope="col" class="px-4 py-3">Favorece Alugar e Investir</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 text-slate-700">
+          <tr>
+            <td class="px-4 py-3 font-semibold text-slate-900">Relação Aluguel / Valor do Imóvel</td>
+            <td class="px-4 py-3">Acima de 0,55% ao mês</td>
+            <td class="px-4 py-3">Abaixo de 0,45% ao mês</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-semibold text-slate-900">Tempo de permanência no imóvel</td>
+            <td class="px-4 py-3">Longo prazo (10 a 30 anos)</td>
+            <td class="px-4 py-3">Curto/médio prazo (1 a 6 anos)</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-semibold text-slate-900">CET do Financiamento vs. Renda Fixa Líquida</td>
+            <td class="px-4 py-3">Juros subsidiados / baixos ou uso de FGTS</td>
+            <td class="px-4 py-3">Juros bancários altos e Selic elevada</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-semibold text-slate-900">Custos de ITBI e Cartório</td>
+            <td class="px-4 py-3">Isenção ou desconto de 50% (1º imóvel SFH)</td>
+            <td class="px-4 py-3">Custos altos (5%–6%) em trocas frequentes</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-semibold text-slate-900">Disciplina para poupar a diferença</td>
+            <td class="px-4 py-3">Quem gasta o que sobra (poupança forçada)</td>
+            <td class="px-4 py-3">Quem investe religiosamente todo mês</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>O impacto invisível do ITBI, Cartório e Valorização Imobiliária</h2>
+    <p>
+      No simulador acima, você pode testar o peso do campo <strong>Custos ITBI e Cartório (%)</strong>.
+      Ao comprar um imóvel de R$ 400.000,00, cerca de <strong>R$ 16.000,00 (4%)</strong> saem do seu caixa imediatamente para pagar impostos e taxas cartorárias.
+      Em um horizonte curto de 3 ou 4 anos, dificilmente a valorização do imóvel compensa essa perda inicial somada aos juros pagos nos primeiros meses.
+    </p>
+    <p>
+      Por outro lado, em horizontes de <strong>15 a 30 anos</strong>, dois fatores começam a virar o jogo a favor da compra:
+    </p>
+    <ol>
+      <li><strong>A valorização composta do imóvel:</strong> mesmo a uma taxa moderada de 5% ao ano, um imóvel de R$ 400.000 dobra de valor nominal em cerca de 14 anos.</li>
+      <li><strong>O aluguel cresce pela inflação enquanto a prestação SAC cai:</strong> após 10 ou 12 anos, é comum que o aluguel reajustado já esteja mais caro do que a prestação do financiamento, invertendo o fluxo de caixa a favor de quem comprou.</li>
+    </ol>
+
+    <h2>E se eu comprar financiado e amortizar mais rápido?</h2>
+    <p>
+      Muitas famílias escolhem financiar pelo conforto de ter o imóvel próprio, mas aplicam uma estratégia inteligente para eliminar o peso dos juros:
+      combinam o financiamento na Tabela SAC com <strong>amortizações extraordinárias</strong> usando 13º salário, bônus ou o saldo do FGTS a cada 24 meses.
+    </p>
+    <p>
+      Para continuar sua análise, acesse também:
+    </p>
+    <ul>
+      <li><a href="/">Simulador de Amortização Imobiliária</a> — descubra quantos anos e juros você corta ao fazer aportes extras.</li>
+      <li><a href="/guias/amortizar-ou-investir">Guia: Amortizar o Financiamento ou Investir no Tesouro Selic / CDB?</a></li>
+      <li><a href="/guias/o-que-e-cet-financiamento">Guia: O que é CET e como comparar propostas de bancos</a></li>
+      <li><a href="/guias/tr-ipca-ou-poupanca">Guia: TR, IPCA ou Poupança — qual indexador escolher</a></li>
+    </ul>
+  </article>
+
+  <FaqAccordion items={rentVsBuyFaqs} />
+</BaseLayout>
